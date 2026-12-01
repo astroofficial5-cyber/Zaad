@@ -176,6 +176,25 @@
       "rightsStatus": "not-reviewed",
       "rightsNote": "لم يُفحص ترخيص الموقع. النص منقول بنسخ من صفحة الحديث، وحقوق النشر غير محسومة.",
       "fetched": true
+    },
+    {
+      "id": "tanzil",
+      "name": "مشروع تنزيل (Tanzil)، نص القرآن العثماني رواية حفص",
+      "kind": "quran",
+      "domain": "tanzil.net",
+      "domainStatus": "verified-by-fetch",
+      "verifiedBy": "فُتحت صفحة وثائق المشروع في tanzil.net بتاريخ 2026-12-01",
+      "evidence": [
+        {
+          "url": "https://tanzil.net/docs/tanzil_project",
+          "fetchedAt": "2026-12-01",
+          "pageTitle": "Tanzil Project - Tanzil Documents",
+          "note": "وصف المشروع وروابط النص. صفحة الوثائق لا تذكر ترخيصاً صراحة، وفيها حقوق نشر 2007–2026."
+        }
+      ],
+      "rightsStatus": "not-confirmed-on-docs-page",
+      "rightsNote": "صفحة الوثائق لا تذكر ترخيصاً صراحة. ملف README للتطبيق يذكر CC BY 3.0، ولم يُتحقق منه من صفحة الترخيص في هذه الجلسة.",
+      "fetched": true
     }
   ],
   "notApproved": [
