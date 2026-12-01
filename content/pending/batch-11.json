@@ -1,0 +1,62 @@
+{
+  "status": "pending-review: دفعة 11 (أربعة أذكار للنوم، لم تُربط بالواجهة). ثلاث منها تنتظر تحققا من الصفحة أو قرارا بشأن الآيات، وواحدة تنتظر تحقق الحكم.",
+  "records": [
+    {
+      "id": "bukhari-5017-muawwidhat-v1",
+      "targetId": "sw-sleep-7",
+      "kind": "dhikr",
+      "method": "manual-copy",
+      "fetchedAt": "2026-12-01T21:25:40Z",
+      "importedBy": "manual-copy-by-request",
+      "sourceId": "sunnah-com",
+      "count": 3,
+      "sourceUrl": "https://sunnah.com/bukhari:5017",
+      "arabicText": "المعوذات الإخلاص والفلق والناس بالنص الكامل (يُنظر في الطلب)",
+      "reference": "صحيح البخاري، 5017 (عائشة)",
+      "holdReason": "نص الآيات من الطلب لا يطابق نص Tanzil في content/quran حرفياً (علامة السكون U+06E1 في الطلب مقابل U+0652 في الملف، وفروق أخرى في علامات الوقف)، وTanzil غير معتمد في content/sources.json. لم تُعتمد الآيات. الحديث نفسه جُلبت صفحته: الراوية عائشة، والتكرار ثلاث مرات، والنفث والمسح مذكوران، ولا حكم في الصفحة."
+    },
+    {
+      "id": "bukhari-5009-baqara-v1",
+      "targetId": "sw-sleep-8",
+      "kind": "dhikr",
+      "method": "manual-copy",
+      "fetchedAt": "2026-12-01T21:25:40Z",
+      "importedBy": "manual-copy-by-request",
+      "sourceId": "sunnah-com",
+      "count": 1,
+      "sourceUrl": "https://sunnah.com/bukhari:5009",
+      "arabicText": "الآيتان من آخر سورة البقرة (يُنظر في الطلب)",
+      "reference": "صحيح البخاري، 5009 (أبو مسعود)",
+      "holdReason": "نص الآيات من الطلب لا يطابق نص Tanzil في content/quran حرفياً (علامة السكون U+06E1 في الطلب مقابل U+0652 في الملف، وفروق أخرى في علامات الوقف)، وTanzil غير معتمد في content/sources.json. لم تُعتمد الآيات. الحديث جُلبت صفحته وفيها العبارة، ولا حكم فيها."
+    },
+    {
+      "id": "bukhari-6313-sleep-v1",
+      "targetId": "sw-sleep-9",
+      "kind": "dhikr",
+      "method": "manual-copy",
+      "fetchedAt": "2026-12-01T21:25:40Z",
+      "importedBy": "manual-copy-by-request",
+      "sourceId": "sunnah-com",
+      "count": null,
+      "sourceUrl": "https://sunnah.com/bukhari:6313",
+      "arabicText": "«اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ. فَإِنْ مُتَّ مُتَّ عَلَى الْفِطْرَةِ»",
+      "reference": "صحيح البخاري، 6313 (البراء بن عازب)",
+      "holdReason": "صفحة sunnah.com/bukhari:6313 تعذّر جلبها مرتين في هذه الجلسة. النص والراوي تحققا من مرآة (hadithunlocked.com/bukhari:6313) فقط. لا حكم في الصفحة المطلوبة، والمرآة تعرض صحيح البخاري كمجموعة فقط."
+    },
+    {
+      "id": "tirmidhi-3404-reading-v1",
+      "targetId": "sw-sleep-10",
+      "kind": "dhikr",
+      "method": "manual-copy",
+      "fetchedAt": "2026-12-01T21:25:40Z",
+      "importedBy": "manual-copy-by-request",
+      "sourceId": "sunnah-com",
+      "count": null,
+      "sourceUrl": "https://sunnah.com/tirmidhi:3404",
+      "arabicText": "قراءة سورتي السجدة والملك (تنزيل السجدة وتبارك)",
+      "reference": "سنن الترمذي، 3404 (جابر)",
+      "grading": "حسن (دار السلام)",
+      "holdReason": "صفحة sunnah.com/tirmidhi:3404 تعذّر جلبها مرتين. المرآة (hadithunlocked.com/tirmidhi:3404) تذكر تنزيل السجدة وتبارك، وتعرض أحكاماً من غير دار السلام (حسن علي زئي، صحيح الحاكم، صحيح الألباني، وغيرها)، فلم يُتحقق من حكم دار السلام."
+    }
+  ]
+}
