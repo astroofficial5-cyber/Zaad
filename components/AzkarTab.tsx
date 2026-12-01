@@ -159,7 +159,7 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
 
   return (
     <div className="card">
-      <p className="ayah-text">{state.text}</p>
+      <p className="ayah-text" style={state.text?.includes("\n") ? { whiteSpace: "pre-line" } : undefined}>{state.text}</p>
       {state.refs && (
         <div className="citation" style={{ margin: "0 0 10px" }}>
           {state.refs.map((r: { book: string; number: string; narrator: string; grading?: string }) => (
