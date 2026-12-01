@@ -460,5 +460,75 @@
     "scope": "source-page-phrase-check-and-hisn-comparison-by-request",
     "note": "جُلبت صفحة sunnah.com/bukhari:6324 ووُجدت فيها العبارة بالنص نفسه. طُوبقت الصيغة مع المطبوع في حصن المسلم بحسب الطلب، ولم تُطابَق صفحة الحصن آلياً؛ بدون مراجعة بشرية مستقلة",
     "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "bukhari-6320-sleep-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:09:50Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-phrase-check",
+    "note": "جُلبت صفحة المصدر في sunnah.com ووُجدت فيها العبارات الرئيسية والصحابي والحكم كما هو معروض. لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "muslim-2712-sleep-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:09:50Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-phrase-check",
+    "note": "جُلبت صفحة المصدر في sunnah.com ووُجدت فيها العبارات الرئيسية والصحابي والحكم كما هو معروض. لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "muslim-2713-sleep-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:09:50Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-phrase-check",
+    "note": "جُلبت صفحة المصدر في sunnah.com ووُجدت فيها العبارات الرئيسية والصحابي والحكم كما هو معروض. لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "muslim-2715-sleep-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:09:50Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-phrase-check",
+    "note": "جُلبت صفحة المصدر في sunnah.com ووُجدت فيها العبارات الرئيسية والصحابي والحكم كما هو معروض. لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "tirmidhi-3398-sleep-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:09:50Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-phrase-check",
+    "note": "جُلبت صفحة المصدر في sunnah.com ووُجدت فيها العبارات الرئيسية والصحابي والحكم كما هو معروض. لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
   }
 ]
