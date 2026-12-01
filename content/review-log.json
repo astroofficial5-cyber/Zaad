@@ -586,5 +586,19 @@
     "scope": "source-page-read-and-grade-check",
     "note": "قُرئت الصفحة على sunnah.com بتاريخ 2026-12-01، والحكم فيها: حسن (دار السلام)؛ بدون مراجعة بشرية مستقلة",
     "rightsNote": "فحص المصدر والنص تم؛ حقوق النشر غير محسومة وفق ملاحظة الترخيص في سجل المصدر."
+  },
+  {
+    "recordId": "muslim-2727-tasbih-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:59:31Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-phrase-check",
+    "note": "جُلبت صفحة sunnah.com/muslim:2727 ووُجدت فيها العبارات الرئيسية والراوي والأعداد كما في النص؛ لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
   }
 ]

@@ -123,6 +123,6 @@ test("alquran.cloud مش موجود في المصادر المعتمدة", () =>
 });
 
 test("السجلات المنقولة لها مراجعات مستقلة", () => {
-  assert.equal(records.length, 42);
-  assert.equal(reviewLog.length, 42);
+  assert.equal(records.length, 43);
+  assert.equal(reviewLog.length, 43);
 });

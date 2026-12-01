@@ -7,10 +7,10 @@ import reviews from '../content/review-log.json' with {type:'json'};
 import source from '../content/hisn-source-selection.json' with {type:'json'};
 
 test('Hisn only: the original 11 records still match the reviewed snapshot',()=>{
- assert.equal(records.length,42);
+ assert.equal(records.length,43);
  assert.deepEqual(records.slice(0,11),source.records);
  // سجل adab-1202 من مصدر sunnah.com المعتمد بقراءة كاملة للصفحات بتاريخ 2026-11-26، وباقي السجلات حصن فقط
- assert.ok(records.filter(r=>!['adab-1202','sw-wake-1','sw-sleep-1','sw-sleep-2','sw-sleep-3','sw-sleep-4','sw-sleep-5','sw-sleep-6','sw-sleep-7','sw-sleep-8','sw-sleep-9','sw-sleep-10'].includes(r.targetId)).every(r=>r.sourceId==='hisn-risala'));
+ assert.ok(records.filter(r=>!['adab-1202','sw-wake-1','sw-sleep-1','sw-sleep-2','sw-sleep-3','sw-sleep-4','sw-sleep-5','sw-sleep-6','sw-sleep-7','sw-sleep-8','sw-sleep-9','sw-sleep-10','sw-sleep-12'].includes(r.targetId)).every(r=>r.sourceId==='hisn-risala'));
  assert.ok(records.slice(0,11).every(r=>reviews.some(v=>v.recordId===r.id&&v.scope==='private-local-review-only')));
 });
 test('Batch 2 records have an independent review that is not the importer, with all checks true',()=>{

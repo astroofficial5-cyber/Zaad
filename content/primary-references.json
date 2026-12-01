@@ -407,5 +407,19 @@
         "grading": "حسن (دار السلام)"
       }
     ]
+  },
+  "sw-sleep-12": {
+    "label": "صحيح مسلم، 2727",
+    "url": "https://sunnah.com/muslim:2727",
+    "note": "",
+    "verification": "جُلبت صفحة sunnah.com بتاريخ 2026-12-01 ووُجدت فيها العبارات الرئيسية، بدون مراجعة بشرية مستقلة",
+    "verifiedAt": null,
+    "refs": [
+      {
+        "book": "صحيح مسلم",
+        "number": "2727",
+        "narrator": "علي بن أبي طالب"
+      }
+    ]
   }
 }
