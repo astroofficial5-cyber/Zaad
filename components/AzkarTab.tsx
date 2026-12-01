@@ -160,6 +160,19 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
   return (
     <div className="card">
       <p className="ayah-text">{state.text}</p>
+      {state.refs && (
+        <div className="citation" style={{ margin: "0 0 10px" }}>
+          {state.refs.map((r: { book: string; number: string; narrator: string; grading?: string }) => (
+            <div key={r.book + r.number}>
+              <p className="muted" style={{ margin: "2px 0" }}>الكتاب: {r.book} · الرقم: {r.number} · الصحابي: {r.narrator}</p>
+              {r.grading && <p className="muted" style={{ margin: "2px 0" }}>الحكم: {r.grading}</p>}
+            </div>
+          ))}
+          {state.primaryUrl && (
+            <a href={state.primaryUrl} target="_blank" rel="noopener noreferrer">قراءة الحديث</a>
+          )}
+        </div>
+      )}
       <div className="counter-row" style={{ flexDirection: "column", gap: 8 }}>
         {noCount ? (
           <button
@@ -206,6 +219,7 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
       {state.primaryNote && <p className="muted">{state.primaryNote}</p>}
       {itemId === "ap-1" && <p className="muted">لفظ الاستغفار مبيَّن في شرح الأوزاعي داخل الرواية.</p>}
       {itemId === "ap-3" && <p className="muted">ورد التهليل مع الدعاء التالي في صحيح مسلم، 593، دون عدد؛ فُصلا هنا للعدّ فقط.</p>}
+      {!state.refs && (
       <p className="muted">
         المرجع: {state.reference}
         {state.primaryUrl && (
@@ -217,6 +231,7 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
           </>
         )}
       </p>
+      )}
       </details>
     </div>
   );
