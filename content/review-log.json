@@ -600,5 +600,47 @@
     "scope": "source-page-phrase-check",
     "note": "جُلبت صفحة sunnah.com/muslim:2727 ووُجدت فيها العبارات الرئيسية والراوي والأعداد كما في النص؛ لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
     "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "bukhari-6318-tasbih-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T22:10:09Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-read-and-text-check",
+    "note": "قُرئت صفحة المصدر على sunnah.com بتاريخ 2026-12-02 وطُوبق النص مع الطلب؛ لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "tirmidhi-3401-wake-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T22:10:09Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-read-and-text-check",
+    "note": "قُرئت صفحة المصدر على sunnah.com بتاريخ 2026-12-02 وطُوبق النص مع الطلب؛ لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "bukhari-1154-wake-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T22:10:09Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-read-and-text-check",
+    "note": "قُرئت صفحة المصدر على sunnah.com بتاريخ 2026-12-02 وطُوبق النص مع الطلب؛ لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
   }
 ]

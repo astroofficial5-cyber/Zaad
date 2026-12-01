@@ -421,5 +421,48 @@
         "narrator": "علي بن أبي طالب"
       }
     ]
+  },
+  "sw-sleep-11": {
+    "label": "صحيح البخاري، 6318",
+    "url": "https://sunnah.com/bukhari:6318",
+    "note": "",
+    "verification": "قُرئت صفحة المصدر على sunnah.com بتاريخ 2026-12-02، بدون مراجعة بشرية مستقلة",
+    "verifiedAt": null,
+    "refs": [
+      {
+        "book": "صحيح البخاري",
+        "number": "6318",
+        "narrator": "علي بن أبي طالب"
+      }
+    ]
+  },
+  "sw-wake-2": {
+    "label": "سنن الترمذي، 3401",
+    "url": "https://sunnah.com/tirmidhi:3401",
+    "note": "",
+    "verification": "قُرئت صفحة المصدر على sunnah.com بتاريخ 2026-12-02، بدون مراجعة بشرية مستقلة",
+    "verifiedAt": null,
+    "refs": [
+      {
+        "book": "سنن الترمذي",
+        "number": "3401",
+        "narrator": "أبو هريرة",
+        "grading": "صحيح (دار السلام)؛ الترمذي: حديث حسن"
+      }
+    ]
+  },
+  "sw-wake-3": {
+    "label": "صحيح البخاري، 1154",
+    "url": "https://sunnah.com/bukhari:1154",
+    "note": "",
+    "verification": "قُرئت صفحة المصدر على sunnah.com بتاريخ 2026-12-02، بدون مراجعة بشرية مستقلة",
+    "verifiedAt": null,
+    "refs": [
+      {
+        "book": "صحيح البخاري",
+        "number": "1154",
+        "narrator": "عبادة بن الصامت"
+      }
+    ]
   }
 }
