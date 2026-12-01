@@ -432,5 +432,33 @@
     "scope": "full-page-reading-and-automated-excerpt-match",
     "note": "قُرئت الصفحة كاملة بتاريخ 2026-11-26 وطُوبق نصها العربي. طُوبق المقتطع الأول بالجلب الآلي فقط؛ بدون مراجعة بشرية مستقلة",
     "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "bukhari-6324-wake-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T20:37:41Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-phrase-check-and-hisn-comparison-by-request",
+    "note": "جُلبت صفحة sunnah.com/bukhari:6324 ووُجدت فيها العبارة بالنص نفسه. طُوبقت الصيغة مع المطبوع في حصن المسلم بحسب الطلب، ولم تُطابَق صفحة الحصن آلياً؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "bukhari-6324-sleep-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T20:37:41Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-phrase-check-and-hisn-comparison-by-request",
+    "note": "جُلبت صفحة sunnah.com/bukhari:6324 ووُجدت فيها العبارة بالنص نفسه. طُوبقت الصيغة مع المطبوع في حصن المسلم بحسب الطلب، ولم تُطابَق صفحة الحصن آلياً؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
   }
 ]
