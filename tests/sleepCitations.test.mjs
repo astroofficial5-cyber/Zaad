@@ -7,8 +7,8 @@ import primaryReferences from "../content/primary-references.json" with { type: 
 
 const sleep = AZKAR_SECTIONS.find((s) => s.id === "sleep-wake");
 
-test("قسم النوم والاستيقاظ فيه سبع بطاقات بالترتيب", () => {
-  assert.deepEqual(sleep.itemIds, ["sw-wake-1", "sw-sleep-1", "sw-sleep-2", "sw-sleep-3", "sw-sleep-4", "sw-sleep-5", "sw-sleep-6"]);
+test("قسم النوم والاستيقاظ فيه إحدى عشرة بطاقة بالترتيب", () => {
+  assert.deepEqual(sleep.itemIds, ["sw-wake-1", "sw-sleep-1", "sw-sleep-2", "sw-sleep-3", "sw-sleep-4", "sw-sleep-5", "sw-sleep-6", "sw-sleep-7", "sw-sleep-8", "sw-sleep-9", "sw-sleep-10"]);
   for (const id of sleep.itemIds) assert.ok(AZKAR_ITEMS[id], id);
 });
 
@@ -29,7 +29,7 @@ test("كل بطاقة في القسم لها مراجع فيها الكتاب و
 });
 
 test("الحكم يُكتب فقط إن وُجد، ولا تخمين في البطاقات الأخرى", () => {
-  for (const id of ["sw-wake-1", "sw-sleep-1", "sw-sleep-2", "sw-sleep-3", "sw-sleep-4", "sw-sleep-5"]) {
+  for (const id of ["sw-wake-1", "sw-sleep-1", "sw-sleep-2", "sw-sleep-3", "sw-sleep-4", "sw-sleep-5", "sw-sleep-7", "sw-sleep-8", "sw-sleep-9"]) {
     for (const r of primaryReferences[id].refs) assert.equal(r.grading, undefined, id);
   }
   const t6 = primaryReferences["sw-sleep-6"].refs;
