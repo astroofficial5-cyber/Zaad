@@ -7,8 +7,8 @@ import primaryReferences from "../content/primary-references.json" with { type: 
 
 const sleep = AZKAR_SECTIONS.find((s) => s.id === "sleep-wake");
 
-test("قسم النوم والاستيقاظ فيه اثنتي عشرة بطاقة بالترتيب", () => {
-  assert.deepEqual(sleep.itemIds, ["sw-wake-1", "sw-sleep-1", "sw-sleep-2", "sw-sleep-3", "sw-sleep-4", "sw-sleep-5", "sw-sleep-6", "sw-sleep-7", "sw-sleep-8", "sw-sleep-9", "sw-sleep-10", "sw-sleep-12"]);
+test("قسم النوم والاستيقاظ فيه خمس عشرة بطاقة بالترتيب", () => {
+  assert.deepEqual(sleep.itemIds, ["sw-wake-1", "sw-wake-2", "sw-wake-3", "sw-sleep-1", "sw-sleep-2", "sw-sleep-3", "sw-sleep-4", "sw-sleep-5", "sw-sleep-6", "sw-sleep-7", "sw-sleep-8", "sw-sleep-9", "sw-sleep-10", "sw-sleep-11", "sw-sleep-12"]);
   for (const id of sleep.itemIds) assert.ok(AZKAR_ITEMS[id], id);
 });
 
