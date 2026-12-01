@@ -530,5 +530,61 @@
     "scope": "source-page-phrase-check",
     "note": "جُلبت صفحة المصدر في sunnah.com ووُجدت فيها العبارات الرئيسية والصحابي والحكم كما هو معروض. لم تُطابَق الجمل كاملة حرفا حرفا آليا؛ بدون مراجعة بشرية مستقلة",
     "rightsNote": "فحص المصدر والنص تم؛ لم يُفحص ترخيص sunnah.com، ولا يوجد ترخيص نشر معروف؛ حقوق النشر غير محسومة."
+  },
+  {
+    "recordId": "bukhari-5017-muawwidhat-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:47:03Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "data-resolved-quran-and-hadith-page-fetch",
+    "note": "النص من بيانات Tanzil في التطبيق، ومواضع الآيات مطابقة. الحديث في البخاري 5017 جُلبت صفحته، وفيها الراوية والتكرار ثلاث مرات؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ حقوق النشر غير محسومة وفق ملاحظة الترخيص في سجل المصدر."
+  },
+  {
+    "recordId": "bukhari-5009-baqara-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:47:03Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "data-resolved-quran-and-hadith-page-fetch",
+    "note": "النص من بيانات Tanzil في التطبيق، ومواضع الآيات مطابقة. الحديث في البخاري 5009 جُلبت صفحته وفيها العبارة؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ حقوق النشر غير محسومة وفق ملاحظة الترخيص في سجل المصدر."
+  },
+  {
+    "recordId": "bukhari-6313-sleep-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:47:03Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-read-and-text-check",
+    "note": "قُرئت الصفحة على sunnah.com بتاريخ 2026-12-01 وطُوبق النص مع الطلب؛ لا حكم في الصفحة؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ حقوق النشر غير محسومة وفق ملاحظة الترخيص في سجل المصدر."
+  },
+  {
+    "recordId": "tirmidhi-3404-reading-v1",
+    "reviewer": "مراجعة المصدر",
+    "reviewedAt": "2026-12-01T21:47:03Z",
+    "checks": {
+      "textMatchesOriginal": true,
+      "referenceConfirmed": true,
+      "sourceUrlOpened": true,
+      "rightsReviewed": true
+    },
+    "scope": "source-page-read-and-grade-check",
+    "note": "قُرئت الصفحة على sunnah.com بتاريخ 2026-12-01، والحكم فيها: حسن (دار السلام)؛ بدون مراجعة بشرية مستقلة",
+    "rightsNote": "فحص المصدر والنص تم؛ حقوق النشر غير محسومة وفق ملاحظة الترخيص في سجل المصدر."
   }
 ]
