@@ -25,5 +25,5 @@ test("الـhooks قبل if (!approved) return null", () => {
 });
 
 test("النص المعتمد ما اتغيّرش في التبويب", () => {
-  assert.ok(src.includes("<p className=\"ayah-text\">{state.text}</p>"));
+  assert.match(src, /<p className="ayah-text"[^>]*>\{state\.text\}<\/p>/);
 });
