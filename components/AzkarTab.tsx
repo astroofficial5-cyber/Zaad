@@ -113,7 +113,7 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
 
   if (!approved) return null;
 
-  // بدون عدد (count = null): زر واحد «تمت القراءة» يتبدّل بين تم ولم يتم
+  // بدون عدد (count = null): زر واحد بنفس شكل أزرار العدّ، يتبدّل بين تم ولم يُذكر
   const noCount = state.count === null;
 
   const bump = () => {
@@ -179,9 +179,13 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
             className="primary"
             onClick={bump}
             aria-pressed={count >= 1}
+            aria-label={count >= 1 ? "تم الذكر، اضغط للإلغاء" : "عدّ، لم يُذكر بعد"}
             style={{ width: "100%", minHeight: 64, fontSize: "1.25rem", fontWeight: 700 }}
           >
-            {count >= 1 ? "✓ تمت القراءة" : "تمت القراءة"}
+            {count >= 1 ? "✓ تم الذكر" : "لم يُذكر بعد"}
+            <span style={{ display: "block", fontSize: "0.9rem", fontWeight: 400, opacity: 0.85, marginTop: 4 }}>
+              {count >= 1 ? "اضغط للإلغاء" : "اضغط للعدّ"}
+            </span>
           </button>
         ) : (
         <button
