@@ -346,6 +346,9 @@ export default function PrayerTab({
           />
 
           {nowParts && <DailyVerseCard civil={{ y: nowParts.y, m: nowParts.m, d: nowParts.d }} />}
+          <div className="star-divider" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 100 100"><path fill="currentColor" d="M50 4 L61 30 L88 18 L76 45 L96 50 L76 55 L88 82 L61 70 L50 96 L39 70 L12 82 L24 55 L4 50 L24 45 L12 18 L39 30 Z" /></svg>
+          </div>
 
           {next ? (
             <div className={`card countdown-card period-${periodNow}`}>

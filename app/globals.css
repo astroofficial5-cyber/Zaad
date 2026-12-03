@@ -1,53 +1,59 @@
 /* الوضع الفاتح هو الافتراضي. الغامق بإعداد الجهاز (تلقائي) أو باختيار data-theme="dark". */
 :root {
-  --bg: #eff1f4;
-  --card: #fffaf8;
-  --text: #20242a;
-  --muted: #6b717b;
-  --accent: #ef6a62;
-  --accent-text: #ffffff;
-  --border: #f3dfd9;
+  --bg: #F7F3EC;
+  --card: #FCFBF8;
+  --text: #242921;
+  --muted: #5F6659;
+  --accent: #2F5233;
+  --accent-text: #F7F3EC;
+  --border: #E4DCCD;
   --warn: #8a5a00;
-  --warn-bg: #fff6e0;
+  --warn-bg: #F6EBD2;
   --error: #b00020;
-  --accent-ink: #d2493f;
-  --accent-soft: rgba(239, 106, 98, 0.12);
-  --shadow: 0 1px 2px rgba(60, 30, 25, 0.05);
+  --accent-ink: #2F5233;
+  --accent-soft: rgba(47, 82, 51, 0.10);
+  --shadow: 0 1px 2px rgba(36, 41, 33, 0.06);
+  --gold: #A66E38;
+  --nav-bg: #EFEAE0;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #121412;
-  --card: #1c201d;
-  --text: #eef1ee;
-  --muted: #a9b1aa;
-  --accent: #2f8f63;
-  --accent-text: #ffffff;
-  --border: #2d332f;
+  --bg: #141311;
+  --card: #1E1C19;
+  --text: #EFECE6;
+  --muted: #A39E93;
+  --accent: #4A7550;
+  --accent-text: #EFECE6;
+  --border: #2E2B26;
   --warn: #f0b35a;
   --warn-bg: #2a2416;
   --error: #ff8a8a;
-  --accent-ink: #6fcf9c;
-  --accent-soft: rgba(47, 143, 99, 0.18);
+  --accent-ink: #9CC3A3;
+  --accent-soft: rgba(74, 117, 80, 0.22);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --gold: #C98F54;
+  --nav-bg: #1A1815;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121412;
-    --card: #1c201d;
-    --text: #eef1ee;
-    --muted: #a9b1aa;
-    --accent: #2f8f63;
-    --accent-text: #ffffff;
-    --border: #2d332f;
+    --bg: #141311;
+    --card: #1E1C19;
+    --text: #EFECE6;
+    --muted: #A39E93;
+    --accent: #4A7550;
+    --accent-text: #EFECE6;
+    --border: #2E2B26;
     --warn: #f0b35a;
     --warn-bg: #2a2416;
     --error: #ff8a8a;
-    --accent-ink: #6fcf9c;
-    --accent-soft: rgba(47, 143, 99, 0.18);
+    --accent-ink: #9CC3A3;
+    --accent-soft: rgba(74, 117, 80, 0.22);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --gold: #C98F54;
+    --nav-bg: #1A1815;
     color-scheme: dark;
   }
 }
@@ -112,7 +118,13 @@ img, svg, canvas { max-width: 100%; }
   margin-bottom: 12px;
 }
 .card h2 { font-size: 17px; margin: 0 0 10px; }
-.hero { background: var(--accent); color: var(--accent-text); text-align: center; border-color: var(--accent); }
+.hero { background: var(--accent); color: var(--accent-text); text-align: center; border-color: var(--accent); position: relative; overflow: hidden; }
+.hero::after {
+  content: ""; position: absolute; top: -18px; left: -18px; width: 120px; height: 120px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='3' d='M50 4 L61 30 L88 18 L76 45 L96 50 L76 55 L88 82 L61 70 L50 96 L39 70 L12 82 L24 55 L4 50 L24 45 L12 18 L39 30 Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: 0.08;
+}
+.hero > * { position: relative; }
 .warn-box { background: var(--warn-bg); border-color: var(--warn); }
 
 .row {
@@ -214,7 +226,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   .nav {
     position: fixed; top: auto; left: 0; right: 0; bottom: 0;
     margin: 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    background: var(--card); border-top: 1px solid var(--border);
+    background: var(--nav-bg); border-top: 1px solid var(--border);
     box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
     overflow: visible; gap: 4px; z-index: 20;
   }
@@ -545,3 +557,11 @@ button.ghost { background: var(--card); border: 1px solid var(--border); box-sha
 .countdown-card.period-day { background: color-mix(in srgb, var(--card) 94%, #d9a441); }
 .countdown-card.period-sunset { background: color-mix(in srgb, var(--card) 92%, #c5623a); }
 .countdown-card.period-night { background: color-mix(in srgb, var(--card) 90%, #1d2a4a); }
+
+/* فاصل أنيق بنجمة ثمانية صغيرة بين الأقسام */
+.star-divider { display: flex; align-items: center; gap: 10px; margin: 18px 0; color: var(--gold); }
+.star-divider::before, .star-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.star-divider svg { flex: none; }
+
+/* شعار الهيدر */
+.brand-logo { width: 40px; height: 40px; object-fit: contain; flex: none; border-radius: 10px; }

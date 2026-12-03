@@ -112,12 +112,7 @@ export default function Home() {
   return (
     <div className="app">
       <header className="brand">
-        <div className="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24">
-            <circle cx="12" cy="12" r="8" fill="currentColor" />
-            <circle cx="15.5" cy="10" r="6.5" fill="var(--accent)" />
-          </svg>
-        </div>
+        <img className="brand-logo" src="./logo-transparent.png" alt="شعار زاد" width={40} height={40} />
         <div>
           <h1>زاد</h1>
         </div>

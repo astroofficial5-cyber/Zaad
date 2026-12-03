@@ -6,8 +6,8 @@ import { readFileSync } from "node:fs";
 const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
 
 test("الفاتح هو الافتراضي والغامق بإعداد الجهاز أو بالاختيار", () => {
-  assert.match(css, /:root \{[^}]*--bg: #eff1f4/);
-  assert.match(css, /:root\[data-theme="dark"\] \{[^}]*--bg: #121412/);
+  assert.match(css, /:root \{[^}]*--bg: #F7F3EC/);
+  assert.match(css, /:root\[data-theme="dark"\] \{[^}]*--bg: #141311/);
   assert.match(css, /prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="light"\]\)/);
 });
 

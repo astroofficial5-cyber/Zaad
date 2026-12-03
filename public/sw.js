@@ -1,11 +1,10 @@
 // Service Worker: يخزن ملفات الواجهة عشان تفتح أوفلاين.
 // ملاحظة: ده مش تنبيه في الخلفية. الإشعارات بتتعامل معاها الصفحة أو طبقة أندرويد الأصلية.
-const CACHE = "zaad-v8";
+const CACHE = "zaad-v9";
 // ملفات الأساس: الواجهة والخطوط ونص القرآن، عشان تفتح أوفلاين من أول مرة بعد التثبيت
 const SHELL = [
   "./",
   "./manifest.json",
-  "./icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./quran/quran-uthmani.json",
