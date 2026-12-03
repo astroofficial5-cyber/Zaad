@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { PRAYER_KEYS, PRAYER_NAMES, applyOffsets, currentPrayerKey, formatCountdown, formatMinutes, hijriLabel, parseTimeToMinutes, sunriseText } from "../lib/time.js";
-import { fetchPrayerData } from "../lib/prayerApi.js";
+import { fetchPrayerData, fetchPrayerWeek } from "../lib/prayerApi.js";
 import { savePlace } from "../lib/settings.js";
 import { CITIES, placeFromCity, validatePlace } from "../lib/places.js";
 import { civilIn, addDaysCivil } from "../lib/zonedTime.js";
@@ -21,7 +21,7 @@ const deviceTimeZone = () => {
 function messageFor(err: any) {
   if (err?.kind === "timeout") return "الاتصال أخد وقت طويل. جرّب تاني.";
   if (err?.kind === "bad-response") return "الخدمة رجعت بيانات مش متوقعة.";
-  return "مفيش اتصال بالإنترنت، ومفيش نسخة محفوظة لليوم ده.";
+  return "تعذر تحميل المواقيت. تأكد من الاتصال وحاول تاني.";
 }
 
 const QUICK = [
@@ -112,12 +112,16 @@ export default function PrayerTab({
     let cancelled = false;
     const base = civilIn(place.tz, Date.now());
     setWeek(Array.from({ length: 6 }, () => ({ status: "loading" })));
-    for (let k = 1; k <= 6; k++) {
-      const civil = addDaysCivil(base, k);
-      fetchPrayerData({ place, method: settings.method, school: settings.school, civil })
-        .then((data: any) => !cancelled && setWeek((prev) => prev.map((x, i) => (i === k - 1 ? { status: "ok", data } : x))))
-        .catch((err: any) => !cancelled && setWeek((prev) => prev.map((x, i) => (i === k - 1 ? { status: "error", message: messageFor(err) } : x))));
-    }
+    const days = Array.from({ length: 6 }, (_, i) => addDaysCivil(base, i + 1));
+    // طلب واحد لكل شهر (أو اتنين لو الأيام عدّت على شهرين)، والنتيجة لكل يوم بسببها الحقيقي
+    fetchPrayerWeek({ place, method: settings.method, school: settings.school, days }).then((results: any[]) => {
+      if (cancelled) return;
+      setWeek(
+        results.map((r) =>
+          r instanceof Error ? { status: "error", message: messageFor(r) } : { status: "ok", data: r }
+        )
+      );
+    });
     return () => {
       cancelled = true;
     };
