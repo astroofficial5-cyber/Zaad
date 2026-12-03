@@ -148,6 +148,12 @@ export default function Home() {
           نص القرآن من <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">tanzil.net</a>.
         </p>
         <p>المواقيت من Aladhan API، وطريقة الحساب تظهر في الإعدادات.</p>
+        <p>
+          تسجيل أذان مكة: Seyfula Islam، مرخّص CC BY 3.0 (<a href="https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>)، بعد قص وضغط الصوت.
+        </p>
+        <p>
+          تسجيل أذان المدينة: ejaz215، مرخّص CC BY 3.0 (<a href="https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>)، بعد تحويل الصوت.
+        </p>
         <p>الإعدادات والملفات المحفوظة تُخزَّن على جهازك فقط، ولا تُرسل لأي خادم.</p>
       </footer>
     </div>

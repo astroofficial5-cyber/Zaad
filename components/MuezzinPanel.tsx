@@ -148,17 +148,25 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
 
       {BUILTIN_ADHANS.map((a) => {
         const id = builtinId(a.key);
+        const unavailable = a.available === false;
         return (
           <div key={id} style={{ borderBottom: "1px solid var(--border)", padding: "8px 0" }}>
             <div className="row" style={{ borderBottom: 0, padding: 0 }}>
-              <label style={{ flex: 1, minWidth: 0 }}>
-                <input type="radio" name="muezzin" checked={muezzinId === id} onChange={() => onSelect(id)} />{" "}
+              <label style={{ flex: 1, minWidth: 0, opacity: unavailable ? 0.6 : 1 }}>
+                <input
+                  type="radio"
+                  name="muezzin"
+                  checked={muezzinId === id}
+                  disabled={unavailable}
+                  onChange={() => onSelect(id)}
+                />{" "}
                 {a.label}
               </label>
-              <button className="ghost" onClick={() => togglePreview(id)} aria-pressed={previewing === id}>
+              <button className="ghost" onClick={() => togglePreview(id)} disabled={unavailable} aria-pressed={previewing === id}>
                 {previewing === id ? "إيقاف" : "استماع"}
               </button>
             </div>
+            {unavailable && <p className="muted" style={{ margin: "4px 0 0", fontSize: 13 }}>غير متاح حالياً، وسيُضاف قريباً.</p>}
             {previewErr?.id === id && <p className="error" style={{ margin: "4px 0 0" }}>{previewErr.text}</p>}
           </div>
         );

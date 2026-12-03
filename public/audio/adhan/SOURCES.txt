@@ -1,0 +1,17 @@
+makkah.mp3 and takbir.mp3
+  Source: "Adhan, Great Mosque of Mecca - Jan 21, 2013" (webm), author Seyfula Islam
+  Page:   https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm
+  Origin: YouTube "AZAAN in makkah" https://www.youtube.com/watch?v=KYi-PuOqVnA
+  License: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+  Source file sha1: 818becd553dde887095641bd1c86549db44060bc
+  Changes: audio extracted, trimmed, faded, converted to mono MP3.
+    makkah.mp3: 7.35s-195.4s of the source, 40 kbps mono 44.1 kHz.
+    takbir.mp3: 8.09s-15.31s of the source (opening takbir), 48 kbps mono 44.1 kHz.
+madinah.mp3
+  Source: "call-to-prayer-from-the-prophet-s-mo" (ogg), author ejaz215
+  Page:   https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg
+  Origin: Freesound sound 33937 (http://www.freesound.org/people/ejaz215/sounds/33937/)
+  License: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+  Source file sha1: 4aa432b9e44804e7d72af4429bd743aa5fa9e3a4
+  Changes: converted to mono MP3 at 40 kbps, 44.1 kHz, leading silence trimmed, short fades.
+egypt.mp3: not included yet (no clean open-licensed recording selected).
