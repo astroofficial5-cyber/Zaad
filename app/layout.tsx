@@ -1,14 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
-
-// خط الواجهة IBM Plex Sans Arabic: Next.js بيحمّله وبيضمّنه أثناء البناء (مش من الشبكة وقت التشغيل)
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-  variable: "--font-plex",
-});
 
 export const metadata: Metadata = {
   title: "زاد، الصلاة والقرآن والأذكار",
@@ -31,7 +22,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={plexArabic.variable}>
+    <html lang="ar" dir="rtl">
+      <head>
+        {/* خط الواجهة IBM Plex Sans Arabic من Google Fonts. next/font مش بيشتغل مع assetPrefix نسبي "./" */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -60,9 +60,9 @@
 
 * { box-sizing: border-box; }
 
-/* خط الواجهة: IBM Plex Sans Arabic (متضمّن في البناء عبر next/font)، والاحتياطي من النظام. */
+/* خط الواجهة: IBM Plex Sans Arabic من Google Fonts، والاحتياطي من النظام لو ما اتحملش. */
 :root {
-  --font-ui: var(--font-plex), system-ui, "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
+  --font-ui: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
   /* خط الأذكار كما كان بالضبط، ممنوع تغييره من خط الواجهة */
   --font-text-legacy: "Noto Naskh Arabic", system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
 }
