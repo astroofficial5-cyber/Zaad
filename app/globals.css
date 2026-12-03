@@ -539,3 +539,9 @@ button.ghost { background: var(--card); border: 1px solid var(--border); box-sha
 .azkar-summary { margin: 0 0 12px; }
 .progress-track { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s; }
+
+/* خلفية بطاقة الوقت حسب الفترة: تلوين خفيف جداً فوق البطاقة، والنص يفضل بنفس التباين */
+.countdown-card.period-fajr { background: color-mix(in srgb, var(--card) 92%, #3b5b8c); }
+.countdown-card.period-day { background: color-mix(in srgb, var(--card) 94%, #d9a441); }
+.countdown-card.period-sunset { background: color-mix(in srgb, var(--card) 92%, #c5623a); }
+.countdown-card.period-night { background: color-mix(in srgb, var(--card) 90%, #1d2a4a); }

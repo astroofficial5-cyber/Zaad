@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { PRAYER_KEYS, PRAYER_NAMES, applyOffsets, currentPrayerKey, formatCountdown, formatMinutes, hijriLabel, parseTimeToMinutes, sunriseText } from "../lib/time.js";
+import { PRAYER_KEYS, PRAYER_NAMES, applyOffsets, currentPrayerKey, dayPeriod, formatCountdown, formatMinutes, hijriLabel, parseTimeToMinutes, prayerProgress, sunriseText } from "../lib/time.js";
 import { fetchPrayerData, fetchPrayerWeek } from "../lib/prayerApi.js";
 import { savePlace } from "../lib/settings.js";
 import { CITIES, placeFromCity, validatePlace } from "../lib/places.js";
@@ -17,6 +17,23 @@ const deviceTimeZone = () => {
     return "";
   }
 };
+
+// حلقة تقدم رفيعة: الجزء اللي فات من الوقت بين الصلاة السابقة والقادمة
+function ProgressRing({ fraction }: { fraction: number }) {
+  const r = 22;
+  const c = 2 * Math.PI * r;
+  const f = Math.max(0, Math.min(1, fraction));
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" role="img" aria-label={`تقدم الوقت ${Math.round(f * 100)}٪`} style={{ flex: "none" }}>
+      <circle cx="28" cy="28" r={r} fill="none" stroke="var(--border)" strokeWidth="5" />
+      <circle
+        cx="28" cy="28" r={r} fill="none" stroke="var(--accent)" strokeWidth="5" strokeLinecap="round"
+        strokeDasharray={c} strokeDashoffset={c * (1 - f)} transform="rotate(-90 28 28)"
+        style={{ transition: "stroke-dashoffset .6s" }}
+      />
+    </svg>
+  );
+}
 
 function messageFor(err: any) {
   if (err?.kind === "timeout") return "انتهت مهلة الاتصال. حاول مرة أخرى.";
@@ -165,6 +182,15 @@ export default function PrayerTab({
   );
   const next = nextUpcoming(upcoming, now);
   const todayMinutes = today.status === "ok" ? applyOffsets(today.data.timings, settings.offsets) : null;
+  // نسبة الوقت للصلاة القادمة، وفترة اليوم لتلوين الخلفية الهادئة (بنفس المنطقة الزمنية للمكان)
+  const nowMinForRing = (() => {
+    const p = tz ? civilIn(tz, now) : null;
+    return p ? p.hh * 60 + p.mm : null;
+  })();
+  const ringFraction = todayMinutes && nowMinForRing !== null ? prayerProgress(todayMinutes, nowMinForRing) : null;
+  const periodNow = todayMinutes && nowMinForRing !== null
+    ? dayPeriod(nowMinForRing, parseTimeToMinutes(today.status === "ok" ? today.data.timings.Sunrise : null), todayMinutes.Maghrib ?? null)
+    : "day";
   const tomorrowMinutes = tomorrow.status === "ok" ? applyOffsets(tomorrow.data.timings, settings.offsets) : null;
   // علامات اليوم: الصلاة الحالية (آخر صلاة دخل وقتها) والقادمة من مواقيت اليوم
   const nowParts = tz ? civilIn(tz, now) : null;
@@ -251,9 +277,14 @@ export default function PrayerTab({
           />
 
           {next ? (
-            <div className="card countdown-card">
-              <p className="countdown-label">الوقت المتبقي لصلاة {(PRAYER_NAMES as any)[next.key]}</p>
-              <p className="countdown-value">{formatCountdown(next.at - now)}</p>
+            <div className={`card countdown-card period-${periodNow}`}>
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <ProgressRing fraction={ringFraction ?? 0} />
+                <div>
+                  <p className="countdown-label">الوقت المتبقي لصلاة {(PRAYER_NAMES as any)[next.key]}</p>
+                  <p className="countdown-value">{formatCountdown(next.at - now)}</p>
+                </div>
+              </div>
             </div>
           ) : today.status === "loading" ? (
             <div className="card">
