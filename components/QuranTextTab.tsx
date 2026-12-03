@@ -342,7 +342,7 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
           {lastSura !== null && (
             <button
               type="button"
-              className="full"
+              className="ghost full"
               onClick={continueReading}
               style={{ marginBottom: 10 }}
             >
