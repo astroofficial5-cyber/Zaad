@@ -22,7 +22,7 @@ test("manifest في layout بمسار نسبي", () => {
 
 test("Service Worker: كاش جديد وقائمة الملفات نسبية", () => {
   const sw = read("public/sw.js");
-  assert.ok(sw.includes('const CACHE = "zaad-v9"'));
+  assert.ok(sw.includes('const CACHE = "zaad-v10"'));
   assert.ok(sw.includes('"./manifest.json"') && sw.includes('"./quran/quran-uthmani.json"'));
   assert.ok(!/["']\/(?!\/)/.test(sw.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n").replace(/https?:\/\/\S+/g, "")));
 });

@@ -17,7 +17,7 @@ test("المانيفست: أيقونات PNG 192 و512 موجودة فعلاً،
 });
 
 test("الـ service worker: نسخة جديدة، وبيخزن نص القرآن والخطوط", () => {
-  assert.ok(sw.includes('"zaad-v9"'));
+  assert.ok(sw.includes('"zaad-v10"'));
   assert.ok(sw.includes("./quran/quran-uthmani.json"));
   assert.ok(sw.includes("./fonts/AmiriQuran-Regular.ttf"));
 });
