@@ -8,7 +8,7 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 test("manifest بمسارات نسبية", () => {
   const m = JSON.parse(read("public/manifest.json"));
   assert.equal(m.start_url, "./");
-  assert.equal(m.icons[0].src, "./icon.svg");
+  assert.ok(m.icons.every((i) => i.src.startsWith("./")));
 });
 
 test("تسجيل Service Worker بمسار نسبي", () => {
@@ -22,7 +22,7 @@ test("manifest في layout بمسار نسبي", () => {
 
 test("Service Worker: كاش جديد وقائمة الملفات نسبية", () => {
   const sw = read("public/sw.js");
-  assert.ok(sw.includes('const CACHE = "zaad-v7"'));
-  assert.ok(sw.includes('const SHELL = ["./", "./manifest.json", "./icon.svg"];'));
+  assert.ok(sw.includes('const CACHE = "zaad-v8"'));
+  assert.ok(sw.includes('"./manifest.json"') && sw.includes('"./quran/quran-uthmani.json"'));
   assert.ok(!/["']\/(?!\/)/.test(sw.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n").replace(/https?:\/\/\S+/g, "")));
 });
