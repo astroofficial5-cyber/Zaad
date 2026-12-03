@@ -324,8 +324,8 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
               onClick={continueReading}
               style={{ marginBottom: 10 }}
             >
-              متابعة من آخر موضع: سورة {data.suras[(lastAya ? lastAya.sura : lastSura) - 1]?.name}
-              {lastAya ? ` (آية ${toArabicDigits(lastAya.aya)})` : ""}
+              أكمل القراءة: سورة {data.suras[(lastAya ? lastAya.sura : lastSura) - 1]?.name}
+              {lastAya ? ` - آية ${toArabicDigits(lastAya.aya)}` : ""}
             </button>
           )}
           <input
