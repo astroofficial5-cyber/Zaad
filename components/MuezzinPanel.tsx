@@ -142,7 +142,7 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
 
       {selectedMissing && (
         <p className="warn">
-          الصوت المختار مش موجود على جهازك دلوقتي، والتنبيه هيستخدم نغمة التنبيه لحد ما تختار صوت تاني.
+          الصوت المختار غير موجود على جهازك الآن، وسيستخدم التنبيه نغمة التنبيه لحد ما تختار صوت تاني.
         </p>
       )}
 
@@ -153,7 +153,7 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
 
       {loadError && <p className="error">{loadError}</p>}
       {loaded && !loadError && items.length === 0 && (
-        <p className="muted">ما أضفتش أي ملف صوت بعد.</p>
+        <p className="muted">لم تُضف أي ملف صوت بعد.</p>
       )}
 
       {items.map((m) => (

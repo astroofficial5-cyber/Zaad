@@ -19,8 +19,8 @@ const deviceTimeZone = () => {
 };
 
 function messageFor(err: any) {
-  if (err?.kind === "timeout") return "الاتصال أخد وقت طويل. جرّب تاني.";
-  if (err?.kind === "bad-response") return "الخدمة رجعت بيانات مش متوقعة.";
+  if (err?.kind === "timeout") return "انتهت مهلة الاتصال. حاول مرة أخرى.";
+  if (err?.kind === "bad-response") return "أعادت الخدمة بيانات غير متوقعة.";
   return "تعذر تحميل المواقيت. تأكد من الاتصال وحاول تاني.";
 }
 
@@ -375,7 +375,7 @@ function PlaceSetup({ current, onSave, onCancel }: { current: any; onSave: (p: a
 
   const askGps = () => {
     if (!navigator.geolocation) {
-      setGpsMsg("المتصفح مش بيدعم تحديد الموقع. اختار مدينة أو أدخل الإحداثيات يدوياً.");
+      setGpsMsg("المتصفح لا يدعم تحديد الموقع. اختر مدينة أو أدخل الإحداثيات يدويًاً.");
       return;
     }
     setGpsMsg("جاري طلب الموقع…");
@@ -407,7 +407,7 @@ function PlaceSetup({ current, onSave, onCancel }: { current: any; onSave: (p: a
 
   return (
     <div className="card">
-      <h2>اختار مكان المواقيت</h2>
+      <h2>اختر مكان المواقيت</h2>
       <p className="muted">المواقيت بتتحسب بتوقيت المكان اللي تختاره، مش توقيت جهازك.</p>
 
       <div className="field">
@@ -430,7 +430,7 @@ function PlaceSetup({ current, onSave, onCancel }: { current: any; onSave: (p: a
         <summary>الموقع والخصوصية</summary>
         <p style={{ margin: "8px 0 0" }}>
           لو تحب، نقدر نحدد موقعك التقريبي تلقائياً. مش هنطلب الموقع غير لما تضغط الزر ده. الإحداثيات بتتحفظ على جهازك،
-          وبتتبعت لخدمة Aladhan عشان تحسب المواقيت، ومفيش حساب أو تسجيل.
+          وتُرسل إلى خدمة Aladhan لحساب المواقيت. لا يوجد حساب أو تسجيل.
         </p>
         <button className="ghost" style={{ marginTop: 8 }} onClick={askGps}>
           استخدم موقعي الحالي

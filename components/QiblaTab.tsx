@@ -77,7 +77,7 @@ export default function QiblaTab({
     <section hidden={hidden} aria-label="القبلة">
       {!place && (
         <div className="card warn-box">
-          <p style={{ margin: 0 }}>لازم تختار مكانك الأول، عشان نحسب اتجاه القبلة من إحداثياته.</p>
+          <p style={{ margin: 0 }}>يجب اختيار المكان أولًا لحساب اتجاه القبلة من إحداثياته.</p>
           <button className="primary" style={{ marginTop: 10 }} onClick={onGoToPrayer}>
             اختيار المكان
           </button>
@@ -86,7 +86,7 @@ export default function QiblaTab({
 
       {place && direction === null && (
         <div className="card warn-box">
-          <p style={{ margin: 0 }}>إحداثيات المكان مش صالحة. اختار المكان تاني.</p>
+          <p style={{ margin: 0 }}>إحداثيات المكان غير صالحة. اختر المكان مرة أخرى.</p>
           <button className="primary" style={{ marginTop: 10 }} onClick={onGoToPrayer}>
             تغيير المدينة
           </button>
@@ -133,7 +133,7 @@ export default function QiblaTab({
           )}
           {sensor === "no-reading" && (
             <p className="muted">
-              مفيش قراءة من مستشعر الاتجاه على جهازك الآن. تأكد إن إذن الحركة والاتجاه مفعّل، وحرّك الهاتف في شكل رقم 8 لمعايرة البوصلة.
+              لا توجد قراءة من مستشعر الاتجاه على جهازك الآن. تأكد من تفعيل إذن الحركة والاتجاه، وحرّك الهاتف على شكل رقم 8 لمعايرة البوصلة.
             </p>
           )}
           {sensor === "ok" && (
