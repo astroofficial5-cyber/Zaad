@@ -153,6 +153,13 @@ export default function Home() {
           {tab === "settings" && <SettingsTab settings={settings} onChange={update} />}
         </>
       )}
+      <footer className="app-footer">
+        <p>
+          نص القرآن من <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">tanzil.net</a>.
+        </p>
+        <p>المواقيت من Aladhan API، وطريقة الحساب تظهر في الإعدادات.</p>
+        <p>الإعدادات والملفات المحفوظة تُخزَّن على جهازك فقط، ولا تُرسل لأي خادم.</p>
+      </footer>
     </div>
   );
 }

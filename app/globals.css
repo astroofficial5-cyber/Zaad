@@ -498,3 +498,8 @@ button.ghost { background: var(--card); border: 1px solid var(--border); box-sha
   --accent-ink: #ff8d84;
   --accent-soft: rgba(239, 106, 98, 0.18);
 }
+
+/* التذييل: مصادر ونص خصوصية صغير */
+.app-footer { margin: 24px 0 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); line-height: 1.8; text-align: center; }
+.app-footer p { margin: 0 0 4px; }
+.app-footer a { color: var(--accent-ink); }
