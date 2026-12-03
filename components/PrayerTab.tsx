@@ -4,6 +4,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { PRAYER_KEYS, PRAYER_NAMES, applyOffsets, currentPrayerKey, dayPeriod, formatCountdown, formatMinutes, hijriLabel, parseTimeToMinutes, prayerProgress, sunriseText } from "../lib/time.js";
 import { fetchPrayerData, fetchPrayerWeek } from "../lib/prayerApi.js";
 import { savePlace } from "../lib/settings.js";
+import { pickDailyVerse } from "../lib/dailyVerse.js";
 import { CITIES, placeFromCity, validatePlace } from "../lib/places.js";
 import { civilIn, addDaysCivil } from "../lib/zonedTime.js";
 import { buildPlaceSchedule, nextUpcoming } from "../lib/schedule.js";
@@ -17,6 +18,60 @@ const deviceTimeZone = () => {
     return "";
   }
 };
+
+// آية اليوم: من نص القرآن المحلي، ونفس الآية لكل الأجهزة في اليوم نفسه
+function DailyVerseCard({ civil }: { civil: { y: number; m: number; d: number } }) {
+  const [verse, setVerse] = useState<any>(null);
+  const [failed, setFailed] = useState(false);
+  const [note, setNote] = useState("");
+  const dayKey = `${civil.y}-${civil.m}-${civil.d}`;
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("./quran/quran-uthmani.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d) => !cancelled && setVerse(pickDailyVerse(d.suras, civil)))
+      .catch(() => !cancelled && setFailed(true));
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dayKey]);
+
+  if (failed || !verse) return null;
+  const ref = `سورة ${verse.suraName} - آية ${verse.aya}`;
+  const body = `${verse.text}\n\n${ref}`;
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(body);
+      setNote("تم نسخ الآية");
+    } catch {
+      setNote("تعذر النسخ على هذا المتصفح");
+    }
+  }
+  async function share() {
+    try {
+      if (typeof navigator.share === "function") await navigator.share({ title: ref, text: body });
+      else await copy();
+    } catch {
+      /* المستخدم ألغى المشاركة */
+    }
+  }
+
+  return (
+    <div className="card daily-verse">
+      <p className="muted" style={{ margin: "0 0 6px" }}>آية اليوم</p>
+      <p className="quran-text quran-verses" style={{ margin: "0 0 6px", lineHeight: 2.1 }}>{verse.text}</p>
+      <p className="muted" style={{ margin: "0 0 10px", fontSize: 14 }}>{ref}</p>
+      <div style={{ display: "flex", gap: 8 }}>
+        <button type="button" className="ghost" style={{ flex: 1, minHeight: 44 }} onClick={copy}>نسخ</button>
+        <button type="button" className="ghost" style={{ flex: 1, minHeight: 44 }} onClick={share}>مشاركة</button>
+      </div>
+      <p className="muted" role="status" style={{ margin: "6px 0 0", fontSize: 13, minHeight: 18 }}>{note}</p>
+    </div>
+  );
+}
 
 // حلقة تقدم رفيعة: الجزء اللي فات من الوقت بين الصلاة السابقة والقادمة
 function ProgressRing({ fraction }: { fraction: number }) {
@@ -275,6 +330,8 @@ export default function PrayerTab({
             marks={todayMarks}
             onRetry={() => setRetry((n) => n + 1)}
           />
+
+          {nowParts && <DailyVerseCard civil={{ y: nowParts.y, m: nowParts.m, d: nowParts.d }} />}
 
           {next ? (
             <div className={`card countdown-card period-${periodNow}`}>
