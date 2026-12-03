@@ -146,7 +146,8 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
   // خط Amiri Quran (OFL 1.1) لنص الآيات فقط. الملف جنب الموقع في public/fonts.
   useEffect(() => {
     if (typeof FontFace === "undefined" || typeof document === "undefined") return;
-    const face = new FontFace("AmiriQuranTanzil", "url(./fonts/AmiriQuran-Regular.ttf)");
+    // display: swap: النص يظهر فوراً بالاحتياطي لحد ما الخط يتحمل، بدل ما يختفي (auto بيخبي النص لحد 3 ثواني)
+    const face = new FontFace("AmiriQuranTanzil", "url(./fonts/AmiriQuran-Regular.ttf)", { display: "swap" });
     face
       .load()
       .then((loaded) => document.fonts.add(loaded))
