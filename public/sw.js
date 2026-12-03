@@ -9,7 +9,6 @@ const SHELL = [
   "./icons/icon-512.png",
   "./quran/quran-uthmani.json",
   "./fonts/AmiriQuran-Regular.ttf",
-  "./fonts/Cairo-VF.woff",
 ];
 
 self.addEventListener("install", (event) => {
