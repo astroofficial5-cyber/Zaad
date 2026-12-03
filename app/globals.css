@@ -400,12 +400,11 @@ button.full { width: 100%; margin: 8px 0; }
   margin-bottom: 14px;
 }
 .hero {
-  background: linear-gradient(160deg, var(--accent) 0%, #176243 100%);
+  background: var(--accent);
   color: var(--accent-text);
   border-radius: 22px;
   padding: 26px 16px;
 }
-:root[data-theme="dark"] .hero { background: linear-gradient(160deg, #2f8f63 0%, #226a4a 100%); }
 .hero .hero-time { font-size: 52px; }
 .row { border-bottom: 1px solid var(--border); }
 .nav { background: var(--card); }
@@ -466,12 +465,12 @@ button.primary { border-radius: 14px; box-shadow: none; }
 .day-card .prayer-name { font-size: 17px; font-weight: 600; }
 .day-card .prayer-time { font-size: 19px; font-weight: 700; }
 .day-card .prayer-row.is-next {
-  background: linear-gradient(90deg, #ef6a62 0%, #f58a78 100%);
+  background: var(--accent);
   border-color: transparent;
   border-radius: 16px;
 }
-.day-card .prayer-row.is-next .prayer-name, .day-card .prayer-row.is-next .prayer-time { color: #fff; }
-.day-card .prayer-row.is-next .badge-next { background: rgba(255,255,255,0.25); color: #fff; }
+.day-card .prayer-row.is-next .prayer-name, .day-card .prayer-row.is-next .prayer-time { color: var(--accent-text); }
+.day-card .prayer-row.is-next .badge-next { background: rgba(255,255,255,0.18); color: var(--accent-text); }
 .day-card .prayer-row.is-current { opacity: 1; }
 .day-card .row:last-child { border-bottom: 1px solid var(--border); }
 .day-card .prayer-row.is-next:last-child { border-bottom-color: transparent; }
@@ -482,34 +481,13 @@ button.primary { border-radius: 14px; box-shadow: none; }
 
 /* الواجهة العامة */
 .card { background: var(--card); border: 1px solid var(--border); box-shadow: none; border-radius: 16px; }
-button.primary { background: linear-gradient(90deg, #ef6a62, #f58a78); border: 0; }
+button.primary { background: var(--accent); color: var(--accent-text); border: 0; }
 button.ghost { background: var(--card); border: 1px solid var(--border); box-shadow: none; }
 .list-row { border: 1px solid var(--border); box-shadow: none; }
-.list-num { background: linear-gradient(135deg, #ef6a62, #f58a78); color: #fff; border-radius: 12px; }
-.brand-mark { background: linear-gradient(135deg, #ef6a62, #f58a78); }
-.brand-mark svg circle:last-child { fill: var(--card); }
-.nav { background: var(--card); }
+.list-num { background: var(--accent); color: var(--accent-text); border-radius: 12px; }
 .tab.active { background: var(--accent-soft); color: var(--accent-ink); }
 .quick-icon svg { stroke: var(--accent-ink); }
 :root[data-theme="dark"] .day-card .prayer-row, :root[data-theme="dark"] .day-card .sunrise-row { background: var(--card); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #15171a;
-    --card: #1e2125;
-    --border: #2c2f35;
-    --accent: #ef6a62;
-    --accent-ink: #ff8d84;
-    --accent-soft: rgba(239, 106, 98, 0.18);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #15171a;
-  --card: #1e2125;
-  --border: #2c2f35;
-  --accent: #ef6a62;
-  --accent-ink: #ff8d84;
-  --accent-soft: rgba(239, 106, 98, 0.18);
-}
 
 /* التذييل: مصادر ونص خصوصية صغير */
 .app-footer { margin: 24px 0 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); line-height: 1.8; text-align: center; }
