@@ -192,9 +192,11 @@ function AzkarItem({ itemId, sectionId, day }: { itemId: string; sectionId: stri
 
   // بدون عدد (count = null): زر واحد بنفس شكل أزرار العدّ، يتبدّل بين تم ولم يُذكر
   const noCount = state.count === null;
+  // بدون عدد: الزر بيتعامل كعدّ هدفه مرة واحدة، بنفس شكل أزرار العدّ
+  const target = noCount ? 1 : state.count;
 
   const bump = () => {
-    const next = noCount ? (count >= 1 ? 0 : 1) : Math.min(count + 1, state.count);
+    const next = Math.min(count + 1, target);
     setCount(next);
     try {
       writeProgress(localStorage, day, sectionId, itemId, next);
@@ -253,40 +255,25 @@ function AzkarItem({ itemId, sectionId, day }: { itemId: string; sectionId: stri
         </div>
       )}
       <div className="counter-row" style={{ flexDirection: "column", gap: 8 }}>
-        {noCount ? (
-          <button
-            className="primary"
-            onClick={bump}
-            aria-pressed={count >= 1}
-            aria-label={count >= 1 ? "تم الذكر، اضغط للإلغاء" : "عدّ، لم يُذكر بعد"}
-            style={{ width: "100%", minHeight: 64, fontSize: "1.25rem", fontWeight: 700 }}
-          >
-            {count >= 1 ? "✓ تم الذكر" : "لم يُذكر بعد"}
-            <span style={{ display: "block", fontSize: "0.9rem", fontWeight: 400, opacity: 0.85, marginTop: 4 }}>
-              {count >= 1 ? "اضغط للإلغاء" : "اضغط للعدّ"}
-            </span>
-          </button>
-        ) : (
         <button
           className="primary"
           onClick={bump}
-          disabled={count >= state.count}
+          disabled={count >= target}
           style={{ width: "100%", minHeight: 64, fontSize: "1.25rem", fontWeight: 700, position: "relative", overflow: "hidden" }}
-          aria-label={count >= state.count ? `تم الذكر، ${count} من ${state.count}` : `عدّ، أتممت ${count} من ${state.count}`}
+          aria-label={count >= target ? `تم الذكر، ${count} من ${target}` : `عدّ، أتممت ${count} من ${target}`}
         >
-          <span aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: `${fillPercent(count, state.count)}%`, background: "rgba(255,255,255,0.22)", transition: "width .3s", pointerEvents: "none" }} />
+          <span aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: `${fillPercent(count, target)}%`, background: "rgba(255,255,255,0.22)", transition: "width .3s", pointerEvents: "none" }} />
           <span style={{ position: "relative" }}>
-            {count >= state.count
-              ? `✓ تم الذكر ${toArDigits(state.count)} مرة`
-              : `أتممت ${toArDigits(count)} من ${toArDigits(state.count)}`}
-            {count < state.count && (
+            {count >= target
+              ? `✓ تم الذكر ${toArDigits(target)} مرة`
+              : `أتممت ${toArDigits(count)} من ${toArDigits(target)}`}
+            {count < target && (
               <span style={{ display: "block", fontSize: "0.9rem", fontWeight: 400, opacity: 0.85, marginTop: 4 }}>
                 اضغط للعدّ
               </span>
             )}
           </span>
         </button>
-        )}
         <div style={{ display: "flex", gap: 8 }}>
           <button type="button" className="ghost" style={{ flex: 1, minHeight: 44 }} onClick={() => shareText(state.text, state.reference, "copy")}>
             نسخ
