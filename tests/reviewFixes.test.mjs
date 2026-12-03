@@ -8,7 +8,7 @@ const quran = readFileSync(new URL("../components/QuranTextTab.tsx", import.meta
 
 test("البوصلة: الاتجاه من الشمال = 360 - alpha، واللف بالفرق", () => {
   assert.ok(qibla.includes("const h = (360 - ev.alpha) % 360;"));
-  assert.ok(qibla.includes("state.direction - heading"));
+  assert.ok(qibla.includes("direction - heading"));
 });
 
 test("البوصلة: تفعيلها بضغطة المستخدم وطلب الإذن على iOS", () => {

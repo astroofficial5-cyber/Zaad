@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { fetchQiblaDirection } from "../lib/prayerApi.js";
+import { useEffect, useMemo, useState } from "react";
+import { qiblaDirection } from "../lib/qibla.js";
 
 export default function QiblaTab({
   place,
@@ -12,10 +12,6 @@ export default function QiblaTab({
   onGoToPrayer: () => void;
   hidden: boolean;
 }) {
-  const [state, setState] = useState<{ status: "idle" | "loading" | "ok" | "error"; direction?: number; message?: string }>({
-    status: "idle",
-  });
-  const [attempt, setAttempt] = useState(0);
   // حالة مستشعر الاتجاه (البوصلة): الشاشة بتعرض رسالة إرشادية حسب الحالة
   const [sensor, setSensor] = useState<"checking" | "unsupported" | "no-reading" | "ok">("checking");
   // اتجاه الجهاز (من الشمال) والبوصلة الحية: السهم بيلف مع الجهاز بعد ما المستخدم يفعّلها
@@ -71,23 +67,11 @@ export default function QiblaTab({
   const lat = place?.lat;
   const lon = place?.lon;
 
-  // بيتعاد الحساب لما المكان يتغير من أي تبويب، أو لما المستخدم يضغط إعادة المحاولة
-  useEffect(() => {
-    if (lat === undefined || lon === undefined) {
-      setState({ status: "idle" });
-      return;
-    }
-    let cancelled = false;
-    setState({ status: "loading" });
-    fetchQiblaDirection(lat, lon)
-      .then((d: number) => !cancelled && setState({ status: "ok", direction: d }))
-      .catch(() => {
-        if (!cancelled) setState({ status: "error", message: "تعذر حساب اتجاه القبلة. تأكد من الاتصال وحاول تاني." });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [lat, lon, attempt]);
+  // الحساب محلي بالكامل (زاوية دائرة العظمى للكعبة)، فمفيش شبكة ولا خطأ شبكة هنا
+  const direction = useMemo(
+    () => (lat === undefined || lon === undefined ? null : qiblaDirection(lat, lon)),
+    [lat, lon]
+  );
 
   return (
     <section hidden={hidden} aria-label="القبلة">
@@ -100,35 +84,34 @@ export default function QiblaTab({
         </div>
       )}
 
-      {place && state.status === "loading" && (
-        <div className="card">
-          <p className="muted" style={{ margin: 0 }}>جاري حساب اتجاه القبلة لـ {place.name}…</p>
-        </div>
-      )}
-
-      {place && state.status === "error" && (
-        <div className="card">
-          <p className="error" style={{ margin: 0 }}>{state.message}</p>
-          <button className="primary" style={{ marginTop: 10 }} onClick={() => setAttempt((n) => n + 1)}>
-            إعادة المحاولة
+      {place && direction === null && (
+        <div className="card warn-box">
+          <p style={{ margin: 0 }}>إحداثيات المكان مش صالحة. اختار المكان تاني.</p>
+          <button className="primary" style={{ marginTop: 10 }} onClick={onGoToPrayer}>
+            تغيير المدينة
           </button>
         </div>
       )}
 
-      {place && state.status === "ok" && state.direction !== undefined && (
+      {place && direction !== null && (
         <div className="card" style={{ textAlign: "center" }}>
           <p className="muted" style={{ margin: "0 0 8px" }}>القبلة من {place.name}</p>
           <div
-            aria-label={`السهم يشير إلى ${state.direction.toFixed(1)} درجة من الشمال`}
+            role="img"
+            aria-label={`السهم يشير إلى ${direction.toFixed(1)} درجة من الشمال`}
             style={{
               fontSize: 72, color: "var(--accent)",
-              transform: `rotate(${compassOn && heading !== null ? state.direction - heading : state.direction}deg)`,
+              transform: `rotate(${compassOn && heading !== null ? direction - heading : direction}deg)`,
               transition: "transform .3s",
+              lineHeight: 1,
             }}
           >
             ↑
           </div>
-          <p>الاتجاه: {state.direction.toFixed(1)}° من الشمال الحقيقي</p>
+          <p>الاتجاه: {direction.toFixed(1)}° من الشمال الحقيقي</p>
+          <button className="ghost" style={{ minHeight: 44 }} onClick={onGoToPrayer}>
+            تغيير المدينة
+          </button>
           <p className="warn">
             السهم بيوضح اتجاه القبلة بالنسبة للشمال فقط. الشاشة مش بتقرأ البوصلة، فلازم تحدد الشمال بنفسك أو بتطبيق بوصلة.
           </p>

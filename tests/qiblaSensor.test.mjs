@@ -17,7 +17,9 @@ test("رسالة المعايرة لو مفيش قراءة بعد المهلة",
   assert.ok(src.includes("معايرة البوصلة"));
 });
 
-test("حساب الاتجاه وعرض الدرجات كما هو", () => {
-  assert.ok(src.includes("fetchQiblaDirection(lat, lon)"));
-  assert.ok(src.includes("{state.direction.toFixed(1)}° من الشمال الحقيقي"));
+test("حساب الاتجاه محليًا وعرض الدرجات", () => {
+  assert.ok(src.includes('from "../lib/qibla.js"'));
+  assert.ok(src.includes("qiblaDirection(lat, lon)"));
+  assert.ok(!src.includes("fetchQiblaDirection"));
+  assert.ok(src.includes("{direction.toFixed(1)}° من الشمال الحقيقي"));
 });
