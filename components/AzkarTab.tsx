@@ -5,6 +5,8 @@ import { readProgress, resetProgress, writeProgress } from "../lib/azkarProgress
 import { AZKAR_SECTIONS, SECTION_SOURCES } from "../lib/azkarData.js";
 import { getAzkarState } from "../lib/approvedContent.js";
 import { summarize, fillPercent } from "../lib/azkarSummary.js";
+import { sessionDay } from "../lib/azkarSession.js";
+import { civilIn } from "../lib/zonedTime.js";
 
 // حدث بيتبعت بعد كل تغيير في العدّاد، عشان ملخص القسم يتحدث
 const PROGRESS_EVENT = "zaad:azkar-progress";
@@ -15,9 +17,29 @@ function toArDigits(n: number): string {
   return String(n);
 }
 
-// العدّاد بيتخزن لكل يوم، وبيشتغل بس على نص معتمد
+// العدّاد بيتخزن لكل جلسة، وبيشتغل بس على نص معتمد
 function todayKey() {
   return new Date().toDateString();
+}
+
+// أوقات اليوم اللي بيكتبها تبويب الصلاة (المكان والتاريخ والعصر والمغرب)، أو null لو مش متاحة
+function readTodayPrayer(): { tz: string; civil: { y: number; m: number; d: number }; times: { Asr: number | null; Maghrib: number | null } } | null {
+  try {
+    const raw = localStorage.getItem("zaad:prayer:today");
+    const v = raw ? JSON.parse(raw) : null;
+    if (!v || typeof v.tz !== "string" || !v.civil || !Number.isInteger(v.civil.y)) return null;
+    return v;
+  } catch {
+    return null;
+  }
+}
+
+// مفتاح جلسة القسم الآن: الصباح يبدأ جلسة جديدة بعد المغرب، والمساء بعد العصر
+function dayFor(sectionId: string): string {
+  const info = readTodayPrayer();
+  if (!info) return todayKey();
+  const p = civilIn(info.tz, Date.now());
+  return sessionDay(sectionId, p.hh * 60 + p.mm, info.civil, info.times);
 }
 
 const CANDIDATES_TAB = "candidates";
@@ -37,7 +59,12 @@ export default function AzkarTab({ hidden }: { hidden: boolean }) {
   useEffect(() => {
     const onChange = () => setTick((n) => n + 1);
     window.addEventListener(PROGRESS_EVENT, onChange);
-    return () => window.removeEventListener(PROGRESS_EVENT, onChange);
+    // كل دقيقة: عشان لو المغرب أو العصر عدّى والقسم اتغير مفتاحه، الأرقام تتحدث
+    const timer = window.setInterval(onChange, 60000);
+    return () => {
+      window.removeEventListener(PROGRESS_EVENT, onChange);
+      window.clearInterval(timer);
+    };
   }, []);
   // ملخص القسم: كل ذكر معتمد وعدّاده المحفوظ لليوم (tick بيخلي الحساب يتجدد بعد الضغط)
   const summary = useMemo(() => {
@@ -46,7 +73,7 @@ export default function AzkarTab({ hidden }: { hidden: boolean }) {
       const st = getAzkarState(id);
       let count = 0;
       try {
-        count = readProgress(localStorage, todayKey(), section.id, id, sectionsOf(id));
+        count = readProgress(localStorage, dayFor(section.id), section.id, id, sectionsOf(id));
       } catch {
         count = 0;
       }
@@ -103,7 +130,7 @@ export default function AzkarTab({ hidden }: { hidden: boolean }) {
                 </div>
               )}
               {approvedIds.map((id) => (
-                <AzkarItem key={id} itemId={id} sectionId={section.id} />
+                <AzkarItem key={id} itemId={id} sectionId={section.id} day={dayFor(section.id)} />
               ))}
             </>
           )}
@@ -142,7 +169,7 @@ async function shareText(text: string | null, reference: string | undefined, mod
   }
 }
 
-function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string }) {
+function AzkarItem({ itemId, sectionId, day }: { itemId: string; sectionId: string; day: string }) {
   const state = getAzkarState(itemId);
   const [count, setCount] = useState(0);
   const approved = state.status === "approved";
@@ -150,11 +177,11 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
   useEffect(() => {
     if (!approved) return;
     try {
-      setCount(readProgress(localStorage, todayKey(), sectionId, itemId, sectionsOf(itemId)));
+      setCount(readProgress(localStorage, day, sectionId, itemId, sectionsOf(itemId)));
     } catch {
       setCount(0);
     }
-  }, [itemId, sectionId, approved]);
+  }, [itemId, sectionId, approved, day]);
 
   // التصفير بالضغط المطوّل (ثانية) عشان ما يحصلش بالخطأ.
   // الـhooks لازم تتعرّف قبل أي return شرطي.
@@ -170,7 +197,7 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
     const next = noCount ? (count >= 1 ? 0 : 1) : Math.min(count + 1, state.count);
     setCount(next);
     try {
-      writeProgress(localStorage, todayKey(), sectionId, itemId, next);
+      writeProgress(localStorage, day, sectionId, itemId, next);
     } catch {
       // التخزين مش متاح؛ العداد بيفضل شغال لحد ما الصفحة تتقفل
     }
@@ -189,7 +216,7 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
   const reset = () => {
     setCount(0);
     try {
-      resetProgress(localStorage, todayKey(), sectionId, itemId);
+      resetProgress(localStorage, day, sectionId, itemId);
     } catch {
       // مفيش تخزين متاح
     }

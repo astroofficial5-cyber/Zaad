@@ -178,6 +178,20 @@ export default function PrayerTab({
 
   const tz: string | null = place?.tz ?? null;
 
+  // أوقات اليوم (العصر والمغرب) بتتخزن عشان جلسات الأذكار تعرف متى تبدأ: الصباح بعد المغرب، والمساء بعد العصر
+  useEffect(() => {
+    if (!tz || today.status !== "ok") return;
+    try {
+      const t = applyOffsets(today.data.timings, settings.offsets);
+      localStorage.setItem(
+        "zaad:prayer:today",
+        JSON.stringify({ tz, civil: today.data.civil, times: { Asr: t.Asr, Maghrib: t.Maghrib } })
+      );
+    } catch {
+      /* التخزين مش متاح؛ الأذكار بتفضل بتاريخ اليوم */
+    }
+  }, [tz, today, settings.offsets]);
+
   // أيام الأسبوع القادم: بتتحمّل بس لما المستخدم يفتح شاشة الأيام، ومش بتدخل في التنبيهات
   useEffect(() => {
     if (view !== "days" || !place) return;
