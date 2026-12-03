@@ -534,3 +534,8 @@ button.ghost { background: var(--card); border: 1px solid var(--border); box-sha
   .sheet-backdrop { align-items: center; padding: 24px; }
   .tafsir-sheet { border-radius: 20px; max-height: 80vh; }
 }
+
+/* ملخص الأذكار وشريط التقدم */
+.azkar-summary { margin: 0 0 12px; }
+.progress-track { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s; }

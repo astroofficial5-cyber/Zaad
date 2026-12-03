@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { readProgress, resetProgress, writeProgress } from "../lib/azkarProgress.js";
 import { AZKAR_SECTIONS, SECTION_SOURCES } from "../lib/azkarData.js";
 import { getAzkarState } from "../lib/approvedContent.js";
+import { summarize, fillPercent } from "../lib/azkarSummary.js";
+
+// حدث بيتبعت بعد كل تغيير في العدّاد، عشان ملخص القسم يتحدث
+const PROGRESS_EVENT = "zaad:azkar-progress";
 import AzkarCandidates, { CANDIDATES_ENABLED, CANDIDATES_TAB_LABEL } from "./AzkarCandidatesRuntime";
 
 // أرقام عربية عشان العدّاد يتقري صح في الاتجاه العربي
@@ -29,6 +33,27 @@ export default function AzkarTab({ hidden }: { hidden: boolean }) {
   const section = AZKAR_SECTIONS.find((s) => s.id === sectionId) ?? AZKAR_SECTIONS[0];
   const source = SECTION_SOURCES[section.id];
   const approvedIds = section.itemIds.filter((id) => getAzkarState(id).status === "approved");
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const onChange = () => setTick((n) => n + 1);
+    window.addEventListener(PROGRESS_EVENT, onChange);
+    return () => window.removeEventListener(PROGRESS_EVENT, onChange);
+  }, []);
+  // ملخص القسم: كل ذكر معتمد وعدّاده المحفوظ لليوم (tick بيخلي الحساب يتجدد بعد الضغط)
+  const summary = useMemo(() => {
+    void tick;
+    const items = approvedIds.map((id) => {
+      const st = getAzkarState(id);
+      let count = 0;
+      try {
+        count = readProgress(localStorage, todayKey(), section.id, id, sectionsOf(id));
+      } catch {
+        count = 0;
+      }
+      return { count, target: st.count ?? null };
+    });
+    return summarize(items);
+  }, [tick, approvedIds.join("|"), section.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section hidden={hidden} aria-label="الأذكار">
@@ -67,6 +92,16 @@ export default function AzkarTab({ hidden }: { hidden: boolean }) {
               <p className="muted" style={{ margin: "0 0 10px" }}>
                 مختارات من الأذكار، وليست كل أذكار القسم. المرجع أسفل كل ذكر هو كتاب الحديث ورقمه.
               </p>
+              {approvedIds.length > 0 && (
+                <div className="azkar-summary" aria-label={`أنجزت ${summary.done} من ${summary.total}`}>
+                  <p style={{ margin: "0 0 6px", fontWeight: 600 }}>
+                    أنجزت {toArDigits(summary.done)} من {toArDigits(summary.total)}
+                  </p>
+                  <div className="progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={summary.percent}>
+                    <div className="progress-fill" style={{ width: `${summary.percent}%` }} />
+                  </div>
+                </div>
+              )}
               {approvedIds.map((id) => (
                 <AzkarItem key={id} itemId={id} sectionId={section.id} />
               ))}
@@ -90,6 +125,21 @@ export default function AzkarTab({ hidden }: { hidden: boolean }) {
       )}
     </section>
   );
+}
+
+// نسخ أو مشاركة الذكر مع مرجعه. المشاركة بتستخدم Web Share API، ولو مش متاح بننسخ.
+async function shareText(text: string | null, reference: string | undefined, mode: "copy" | "share") {
+  if (!text) return;
+  const body = reference ? `${text}\n\n${reference}` : text;
+  try {
+    if (mode === "share" && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      await navigator.share({ text: body });
+      return;
+    }
+    await navigator.clipboard.writeText(body);
+  } catch {
+    /* المستخدم ألغى المشاركة، أو المتصفح مش بيسمح بالنسخ */
+  }
 }
 
 function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string }) {
@@ -124,6 +174,7 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
     } catch {
       // التخزين مش متاح؛ العداد بيفضل شغال لحد ما الصفحة تتقفل
     }
+    window.dispatchEvent(new Event(PROGRESS_EVENT));
     if (noCount) return; // بدون عدد: مفيش اهتزاز اكتمال مرتبط بعدد
     // اهتزاز خفيف عند كل ضغطة، واهتزاز مميز عند الاكتمال (لو الجهاز بيدعمه)
     try {
@@ -142,6 +193,7 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
     } catch {
       // مفيش تخزين متاح
     }
+    window.dispatchEvent(new Event(PROGRESS_EVENT));
   };
 
   const startLongPress = () => {
@@ -192,19 +244,30 @@ function AzkarItem({ itemId, sectionId }: { itemId: string; sectionId: string })
           className="primary"
           onClick={bump}
           disabled={count >= state.count}
+          style={{ width: "100%", minHeight: 64, fontSize: "1.25rem", fontWeight: 700, position: "relative", overflow: "hidden" }}
           aria-label={count >= state.count ? `تم الذكر، ${count} من ${state.count}` : `عدّ، أتممت ${count} من ${state.count}`}
-          style={{ width: "100%", minHeight: 64, fontSize: "1.25rem", fontWeight: 700 }}
         >
-          {count >= state.count
-            ? `✓ تم الذكر ${toArDigits(state.count)} مرة`
-            : `أتممت ${toArDigits(count)} من ${toArDigits(state.count)}`}
-          {count < state.count && (
-            <span style={{ display: "block", fontSize: "0.9rem", fontWeight: 400, opacity: 0.85, marginTop: 4 }}>
-              اضغط للعدّ
-            </span>
-          )}
+          <span aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: `${fillPercent(count, state.count)}%`, background: "rgba(255,255,255,0.22)", transition: "width .3s", pointerEvents: "none" }} />
+          <span style={{ position: "relative" }}>
+            {count >= state.count
+              ? `✓ تم الذكر ${toArDigits(state.count)} مرة`
+              : `أتممت ${toArDigits(count)} من ${toArDigits(state.count)}`}
+            {count < state.count && (
+              <span style={{ display: "block", fontSize: "0.9rem", fontWeight: 400, opacity: 0.85, marginTop: 4 }}>
+                اضغط للعدّ
+              </span>
+            )}
+          </span>
         </button>
         )}
+        <div style={{ display: "flex", gap: 8 }}>
+          <button type="button" className="ghost" style={{ flex: 1, minHeight: 44 }} onClick={() => shareText(state.text, state.reference, "copy")}>
+            نسخ
+          </button>
+          <button type="button" className="ghost" style={{ flex: 1, minHeight: 44 }} onClick={() => shareText(state.text, state.reference, "share")}>
+            مشاركة
+          </button>
+        </div>
         <button
           className="link-btn reset-btn"
           onPointerDown={startLongPress}
