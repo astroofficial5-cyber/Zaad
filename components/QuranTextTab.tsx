@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import TafsirSheet from "./TafsirSheet";
+import { TAFSIR_EDITIONS } from "../lib/tafsir.js";
+import { neighbourSurahs, parseAyaRef, bookmarkValue } from "../lib/quranNav.js";
 
 // قارئ نص القرآن (الرسم العثماني، رواية حفص) من ملف Tanzil.
 // النص يُعرض كما هو بدون أي تعديل. الملف يُحمَّل أول ما يُفتح التبويب.
@@ -19,6 +22,7 @@ function toArabicDigits(n: number): string {
 const FONT_KEY = "zaad:quran:font";
 const LAST_KEY = "zaad:quran:last";
 const LAST_AYA_KEY = "zaad:quran:lastaya"; // بصيغة "سورة:آية"
+const EDITION_KEY = "zaad:tafsir:edition";
 const FONT_MIN = 1.0;
 const FONT_MAX = 2.2;
 const FONT_STEP = 0.15;
@@ -60,14 +64,19 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
   const [lastAya, setLastAya] = useState<{ sura: number; aya: number } | null>(null);
   // الآية اللي المستخدم هيرجع لها بعد "متابعة": بتتطبق بعد ما السورة تتعرض
   const pendingScroll = useRef<{ sura: number; aya: number } | null>(null);
+  // نافذة التفسير: الآية المفتوحة، والتفسير المختار (بيتحفظ للمرة الجاية)
+  const [sheetAya, setSheetAya] = useState<number | null>(null);
+  const [edition, setEdition] = useState<string>(TAFSIR_EDITIONS[0].id);
 
   useEffect(() => {
     const f = Number(readStored(FONT_KEY));
     if (f >= FONT_MIN && f <= FONT_MAX) setFontSize(f);
     const l = Number(readStored(LAST_KEY));
     if (Number.isInteger(l) && l >= 1 && l <= 114) setLastSura(l);
-    const la = /^(\d+):(\d+)$/.exec(readStored(LAST_AYA_KEY) || "");
-    if (la) setLastAya({ sura: Number(la[1]), aya: Number(la[2]) });
+    const la = parseAyaRef(readStored(LAST_AYA_KEY));
+    if (la) setLastAya(la);
+    const ed = readStored(EDITION_KEY);
+    if (ed && TAFSIR_EDITIONS.some((e) => e.id === ed)) setEdition(ed);
   }, []);
 
   // حفظ آخر آية ظاهرة أثناء القراءة، وإرجاع المستخدم لها عند "متابعة"
@@ -123,6 +132,19 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
     }
   }
 
+  // علامة هنا: بتحفظ الآية كموضع للاستئناف، وبتظهر في بطاقة "أكمل القراءة"
+  function saveBookmark(sura: number, aya: number) {
+    setLastAya({ sura, aya });
+    writeStored(LAST_AYA_KEY, bookmarkValue(sura, aya));
+    setLastSura(sura);
+    writeStored(LAST_KEY, String(sura));
+  }
+
+  function chooseEdition(id: string) {
+    setEdition(id);
+    writeStored(EDITION_KEY, id);
+  }
+
   function changeFont(delta: number) {
     setFontSize((prev) => {
       const next = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round((prev + delta) * 100) / 100));
@@ -141,6 +163,8 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
     setOpenSura(n);
     setLastSura(n);
     writeStored(LAST_KEY, String(n));
+    // السورة الجديدة تبدأ من أولها، إلا لو فيه موضع للاستئناف (الـ effect بيتعامل معاه)
+    if (typeof window !== "undefined" && !pendingScroll.current) window.scrollTo({ top: 0 });
   }
 
   // خط Amiri Quran (OFL 1.1) لنص الآيات فقط. الملف جنب الموقع في public/fonts.
@@ -233,14 +257,62 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
               {sura.ayas[0].bismillah}
             </p>
           )}
-          <div className="card quran-text quran-verses" style={{ lineHeight: 2.4, fontSize: `${fontSize}rem` }}>
+          <div className="card quran-text quran-verses" style={{ lineHeight: 2.2, fontSize: `${fontSize}rem` }}>
             {sura.ayas.map((a) => (
-              <span key={a.n} className="quran-aya" data-sura={sura.n} data-aya={a.n}>
+              <span
+                key={a.n}
+                className="quran-aya"
+                data-sura={sura.n}
+                data-aya={a.n}
+                onClick={() => setSheetAya(a.n)}
+                title="اضغط لعرض التفسير"
+              >
                 {a.text}
                 <span className="quran-num" aria-hidden="true"> ﴿{toArabicDigits(a.n)}﴾ </span>
               </span>
             ))}
           </div>
+          {(() => {
+            const nb = neighbourSurahs(sura.n);
+            return (
+              <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+                <button
+                  type="button"
+                  className="ghost quran-tool"
+                  style={{ flex: 1 }}
+                  disabled={nb.prev === null}
+                  onClick={() => nb.prev !== null && openSuraAt(nb.prev)}
+                >
+                  السورة السابقة{nb.prev !== null ? `: ${data.suras[nb.prev - 1].name}` : ""}
+                </button>
+                <button
+                  type="button"
+                  className="ghost quran-tool"
+                  style={{ flex: 1 }}
+                  disabled={nb.next === null}
+                  onClick={() => nb.next !== null && openSuraAt(nb.next)}
+                >
+                  السورة التالية{nb.next !== null ? `: ${data.suras[nb.next - 1].name}` : ""}
+                </button>
+              </div>
+            );
+          })()}
+          {sheetAya !== null && sura.ayas.find((a) => a.n === sheetAya) && (
+            <TafsirSheet
+              open
+              suraNumber={sura.n}
+              suraName={sura.name}
+              ayaNumber={sheetAya}
+              ayaText={sura.ayas.find((a) => a.n === sheetAya)!.text}
+              edition={edition}
+              onEditionChange={chooseEdition}
+              onClose={() => setSheetAya(null)}
+              onBookmark={() => {
+                saveBookmark(sura.n, sheetAya);
+                setSheetAya(null);
+              }}
+            />
+          )}
         </>
       ) : (
         <>
