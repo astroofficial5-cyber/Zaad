@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { listMuezzins, addMuezzinFile, addMuezzinFromUrl, removeMuezzin } from "../lib/audioStore.js";
 import { previewMuezzin, stopPreview, previewingId } from "../lib/audioPreview.js";
 import { isNative, nativeListFiles, nativeDeleteFile, nativePickFile } from "../lib/nativeBridge.js";
+import { BUILTIN_ADHANS, builtinId, isBuiltinId } from "../lib/builtinAdhan.js";
 
 type Props = { muezzinId: string | null; onSelect: (id: string | null) => void };
 
@@ -45,7 +46,7 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
     return () => stopPreview();
   }, []);
 
-  const selectedMissing = !!muezzinId && loaded && !items.some((i) => i.id === muezzinId);
+  const selectedMissing = !!muezzinId && !isBuiltinId(muezzinId) && loaded && !items.some((i) => i.id === muezzinId);
 
   async function togglePreview(id: string) {
     if (previewingId() === id) {
@@ -135,22 +136,42 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
   return (
     <div className="card">
       <h2>صوت الأذان</h2>
-      <p className="warn">
-        مكتبة مؤذنين مدمجة لسه غير متوفرة. التطبيق ما فيهوش أي تسجيل أذان. أضف ملفات صوت أصلية تملك حق استخدامها، وهتتحفظ
-        على جهازك بس ومش بتترفع لأي خادم.
+      <p className="muted" style={{ margin: "0 0 10px" }}>
+        المؤذنون دول جاهزين داخل الموقع. اختار واحد، واضغط استماع لتجربته.
       </p>
 
       {selectedMissing && (
         <p className="warn">
-          الصوت المختار غير موجود على جهازك الآن، وسيستخدم التنبيه نغمة التنبيه لحد ما تختار صوت تاني.
+          الصوت المختار غير موجود على جهازك الآن، وسيُستخدم نغمة التنبيه لحد ما تختار صوت تاني.
         </p>
       )}
 
-      <label className="row">
-        <span>نغمة تنبيه (مش أذان)</span>
+      {BUILTIN_ADHANS.map((a) => {
+        const id = builtinId(a.key);
+        return (
+          <div key={id} style={{ borderBottom: "1px solid var(--border)", padding: "8px 0" }}>
+            <div className="row" style={{ borderBottom: 0, padding: 0 }}>
+              <label style={{ flex: 1, minWidth: 0 }}>
+                <input type="radio" name="muezzin" checked={muezzinId === id} onChange={() => onSelect(id)} />{" "}
+                {a.label}
+              </label>
+              <button className="ghost" onClick={() => togglePreview(id)} aria-pressed={previewing === id}>
+                {previewing === id ? "إيقاف" : "استماع"}
+              </button>
+            </div>
+            {previewErr?.id === id && <p className="error" style={{ margin: "4px 0 0" }}>{previewErr.text}</p>}
+          </div>
+        );
+      })}
+
+      <label className="row" style={{ marginTop: 6 }}>
+        <span>نغمة تنبيه بسيطة (بدون أذان)</span>
         <input type="radio" name="muezzin" checked={muezzinId === null} onChange={() => onSelect(null)} />
       </label>
 
+      <details style={{ marginTop: 14 }}>
+        <summary>خيارات إضافية: ملف صوت من جهازك</summary>
+        <div style={{ marginTop: 10 }}>
       {loadError && <p className="error">{loadError}</p>}
       {loaded && !loadError && items.length === 0 && (
         <p className="muted">لم تُضف أي ملف صوت بعد.</p>
@@ -210,7 +231,9 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
         </>
       )}
 
-      {msg && <p className="muted" style={{ marginTop: 10 }}>{msg}</p>}
+        {msg && <p className="muted" style={{ marginTop: 10 }}>{msg}</p>}
+        </div>
+      </details>
     </div>
   );
 }

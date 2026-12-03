@@ -5,6 +5,7 @@ import { PRAYER_KEYS, PRAYER_NAMES, applyOffsets, currentPrayerKey, dayPeriod, f
 import { fetchPrayerData, fetchPrayerWeek } from "../lib/prayerApi.js";
 import { savePlace } from "../lib/settings.js";
 import { pickDailyVerse } from "../lib/dailyVerse.js";
+import { isBuiltinId } from "../lib/builtinAdhan.js";
 import { CITIES, placeFromCity, validatePlace } from "../lib/places.js";
 import { civilIn, addDaysCivil } from "../lib/zonedTime.js";
 import { buildPlaceSchedule, nextUpcoming } from "../lib/schedule.js";
@@ -231,7 +232,7 @@ export default function PrayerTab({
     if (!tz || !settings.notifications) return;
     const list = buildPlaceSchedule({ tz, days, nowMs: Date.now(), limit: 10 });
     if (isNative()) {
-      nativeScheduleItems({ items: list, playAudio: settings.playAdhan, fileId: settings.muezzinId });
+      nativeScheduleItems({ items: list, playAudio: settings.playAdhan, fileId: isBuiltinId(settings.muezzinId) ? null : settings.muezzinId });
       return;
     }
     return scheduleAdhanAt(list, (key: string) =>
