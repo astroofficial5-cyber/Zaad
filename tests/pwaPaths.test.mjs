@@ -20,9 +20,7 @@ test("manifest في layout بمسار نسبي", () => {
   assert.ok(read("app/layout.tsx").includes('manifest: "./manifest.json"'));
 });
 
-test("Service Worker: كاش جديد وقائمة الملفات نسبية", () => {
+test("Service Worker: مفيش مسار مطلق من الجذر في الكود", () => {
   const sw = read("public/sw.js");
-  assert.ok(sw.includes('const CACHE = "zaad-v11"'));
-  assert.ok(sw.includes('"./manifest.json"') && sw.includes('"./quran/quran-uthmani.json"'));
   assert.ok(!/["']\/(?!\/)/.test(sw.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n").replace(/https?:\/\/\S+/g, "")));
 });

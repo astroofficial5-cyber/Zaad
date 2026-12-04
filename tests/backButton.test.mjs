@@ -13,11 +13,11 @@ test("تغيير التبويب بيتسجل خطوة في التاريخ", () =
 
 test("زر الرجوع بيرجع للتبويب السابق", () => {
   assert.ok(page.includes('window.addEventListener("popstate", onPop)'));
-  assert.ok(page.includes("if (st && st.zaadTab) setTab(st.zaadTab);"));
+  assert.ok(page.includes("if (st && st.zaadTab) {") && page.includes("setTab(st.zaadTab);"));
 });
 
 test("فتح السورة خطوة، والرجوع يقفلها ويرجع للقائمة", () => {
   assert.ok(quran.includes("window.history.pushState({ zaadTab: \"quran\", zaadQuran: n }, \"\")"));
   assert.ok(quran.includes("window.history.back()"));
-  assert.ok(quran.includes("if (!st || !st.zaadQuran) setOpenSura(null);"));
+  assert.ok(quran.includes("if (!st || !st.zaadQuran) {") && quran.includes("setOpenSura(null);"));
 });

@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState, type ReactElement } from "react";
+import { useEffect, useRef, useState, type ReactElement } from "react";
 import PrayerTab from "../components/PrayerTab";
 import AzkarTab from "../components/AzkarTab";
 import QuranTextTab from "../components/QuranTextTab";
 import QiblaTab from "../components/QiblaTab";
 import SettingsTab from "../components/SettingsTab";
 import { loadSettings, saveSettings, loadPlace, DEFAULT_SETTINGS } from "../lib/settings.js";
+import { TAB_KEY, isValidTab, scrollKey, parseScroll } from "../lib/uiState.js";
 
 const TABS = [
   { id: "prayer", label: "الصلاة" },
@@ -17,6 +18,22 @@ const TABS = [
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
+
+// تخزين الحالة بعد الريفريش: لو التخزين مش متاح، الموقع بيفتح من الأول عادي
+function readKey(key: string): string | null {
+  try {
+    return typeof localStorage === "undefined" ? null : localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function writeKey(key: string, value: string) {
+  try {
+    if (typeof localStorage !== "undefined") localStorage.setItem(key, value);
+  } catch {
+    /* التخزين مش متاح */
+  }
+}
 
 const ICONS: Record<TabId, ReactElement> = {
   prayer: (
@@ -52,9 +69,22 @@ const ICONS: Record<TabId, ReactElement> = {
 
 export default function Home() {
   const [tab, setTab] = useState<TabId>("prayer");
+  const tabRef = useRef<TabId>("prayer");
+  tabRef.current = tab;
+  // موضع التمرير اللي لسه متستعادش بعد الريفريش (null يعني مفيش استعادة معلقة)
+  const pendingScrollRestore = useRef<number | null>(null);
+
+  // بنحفظ موضع التمرير للتبويب الحالي، إلا لو الاستعادة لسه شغالة (عشان ما نمسحش الموضع المحفوظ بصفر)
+  function saveScroll(id: TabId) {
+    if (pendingScrollRestore.current !== null || typeof window === "undefined") return;
+    writeKey(scrollKey(id), String(Math.round(window.scrollY)));
+  }
+
   // تغيير التبويب بيتسجل كخطوة في التاريخ، فزر الرجوع يرجع للتبويب السابق بدل ما يطلع من الموقع
   function goTab(id: TabId) {
     if (id === tab) return;
+    saveScroll(tab);
+    writeKey(TAB_KEY, id);
     try {
       window.history.pushState({ zaadTab: id }, "");
     } catch {
@@ -67,19 +97,79 @@ export default function Home() {
   // المكان متخزن هنا عشان كل التبويبات (الصلاة والقبلة) تشوف نفس التغيير فوراً
   const [place, setPlace] = useState<any>(null);
 
-  // زر الرجوع في الموبايل: يرجع خطوة داخل الموقع
+  // استعادة التبويب بعد الريفريش، وزر الرجوع في الموبايل: يرجع خطوة داخل الموقع
   useEffect(() => {
+    const saved = readKey(TAB_KEY);
+    const initial: TabId = isValidTab(saved) ? (saved as TabId) : "prayer";
+    if (initial !== "prayer") setTab(initial);
     try {
-      window.history.replaceState({ zaadTab: "prayer" }, "");
+      window.history.replaceState({ zaadTab: initial }, "");
     } catch {
       /* مفيش تاريخ */
     }
     const onPop = (e: PopStateEvent) => {
       const st = e.state as { zaadTab?: TabId } | null;
-      if (st && st.zaadTab) setTab(st.zaadTab);
+      if (st && st.zaadTab) {
+        setTab(st.zaadTab);
+        writeKey(TAB_KEY, st.zaadTab);
+      }
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // استعادة موضع التمرير: الصفحة بتتحمل على مراحل (القرآن والمواقيت)، فبنحاول لحد ما الصفحة تكون طويلة كفاية
+  useEffect(() => {
+    const y = parseScroll(readKey(scrollKey(isValidTab(readKey(TAB_KEY)) ? (readKey(TAB_KEY) as TabId) : "prayer")));
+    pendingScrollRestore.current = y > 0 ? y : null;
+    let timer: number | null = null;
+    let tries = 0;
+    const cancel = () => {
+      pendingScrollRestore.current = null;
+      if (timer !== null) window.clearTimeout(timer);
+      timer = null;
+    };
+    const step = () => {
+      timer = null;
+      if (pendingScrollRestore.current === null) return;
+      tries++;
+      const target = pendingScrollRestore.current;
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxY >= target || tries > 60) {
+        window.scrollTo(0, Math.max(0, Math.min(target, maxY)));
+        pendingScrollRestore.current = null;
+        return;
+      }
+      timer = window.setTimeout(step, 100);
+    };
+    // لو المستخدم بدأ يتحرك بنفسه، بنوقف الاستعادة عشان ما نشدّهوش
+    window.addEventListener("wheel", cancel, { passive: true, once: true });
+    window.addEventListener("touchstart", cancel, { passive: true, once: true });
+    if (pendingScrollRestore.current !== null) step();
+
+    // حفظ الموضع أثناء التمرير، وعند إخفاء الصفحة (قبل الريفريش أو الخروج)
+    let saveTimer: number | null = null;
+    const onScroll = () => {
+      if (saveTimer !== null) window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => {
+        saveTimer = null;
+        saveScroll(tabRef.current);
+      }, 250);
+    };
+    const onHide = () => saveScroll(tabRef.current);
+    const onVis = () => {
+      if (document.visibilityState === "hidden") onHide();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pagehide", onHide);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      cancel();
+      if (saveTimer !== null) window.clearTimeout(saveTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pagehide", onHide);
+      document.removeEventListener("visibilitychange", onVis);
+    };
   }, []);
 
   useEffect(() => {

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import TafsirSheet from "./TafsirSheet";
 import { TAFSIR_EDITIONS } from "../lib/tafsir.js";
 import { neighbourSurahs, parseAyaRef, bookmarkValue } from "../lib/quranNav.js";
+import { QURAN_OPEN_KEY, parseSura } from "../lib/uiState.js";
 
 // قارئ نص القرآن (الرسم العثماني، رواية حفص) من ملف Tanzil.
 // النص يُعرض كما هو بدون أي تعديل. الملف يُحمَّل أول ما يُفتح التبويب.
@@ -77,7 +78,21 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
     if (la) setLastAya(la);
     const ed = readStored(EDITION_KEY);
     if (ed && TAFSIR_EDITIONS.some((e) => e.id === ed)) setEdition(ed);
+    // السورة اللي كانت مفتوحة قبل الريفريش بترجع مفتوحة (من غير ما تضيف خطوة في التاريخ)
+    const open = parseSura(readStored(QURAN_OPEN_KEY));
+    if (open !== null) setOpenSura(open);
   }, []);
+
+  // حفظ السورة المفتوحة (أو مسحها عند الإغلاق). بيتنادى من الأماكن اللي بتفتح وتقفل
+  function persistOpen(n: number | null) {
+    try {
+      if (typeof localStorage === "undefined") return;
+      if (n === null) localStorage.removeItem(QURAN_OPEN_KEY);
+      else localStorage.setItem(QURAN_OPEN_KEY, String(n));
+    } catch {
+      /* التخزين مش متاح: مفيش مشكلة */
+    }
+  }
 
   // حفظ آخر آية ظاهرة أثناء القراءة، وإرجاع المستخدم لها عند "متابعة"
   // زر الرجوع وأنا جوه سورة: يقفل السورة ويرجع للقائمة
@@ -85,7 +100,10 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
     if (openSura === null || typeof window === "undefined") return;
     const onPop = (e: PopStateEvent) => {
       const st = e.state as { zaadQuran?: number } | null;
-      if (!st || !st.zaadQuran) setOpenSura(null);
+      if (!st || !st.zaadQuran) {
+        setOpenSura(null);
+        persistOpen(null);
+      }
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -161,6 +179,7 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
       /* مفيش تاريخ */
     }
     setOpenSura(n);
+    persistOpen(n);
     setLastSura(n);
     writeStored(LAST_KEY, String(n));
     // السورة الجديدة تبدأ من أولها، إلا لو فيه موضع للاستئناف (الـ effect بيتعامل معاه)
@@ -221,7 +240,10 @@ export default function QuranTextTab({ hidden }: { hidden: boolean }) {
               onClick={() => {
                 // لو السورة اتفتحت كخطوة، الرجوع بيقفلها عن طريق popstate
                 if (window.history.state && window.history.state.zaadQuran) window.history.back();
-                else setOpenSura(null);
+                else {
+                  setOpenSura(null);
+                  persistOpen(null);
+                }
               }}
               className="ghost quran-tool"
               style={{ flex: 2 }}
