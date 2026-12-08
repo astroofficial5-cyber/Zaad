@@ -259,7 +259,16 @@ function AzkarItem({ itemId, sectionId, day }: { itemId: string; sectionId: stri
           className="primary"
           onClick={bump}
           disabled={count >= target}
-          style={{ width: "100%", minHeight: 64, fontSize: "1.25rem", fontWeight: 700, position: "relative", overflow: "hidden" }}
+          style={{
+            width: "100%",
+            minHeight: 64,
+            fontSize: "1.25rem",
+            fontWeight: 700,
+            position: "relative",
+            overflow: "hidden",
+            // الذكر المكتمل حالة مش زر معطّل: بنخلّيه واضح (من غير الشفافية اللي بتعمل تباين ضعيف)
+            ...(count >= target ? { opacity: 1, cursor: "default" } : {}),
+          }}
           aria-label={count >= target ? `تم الذكر، ${count} من ${target}` : `عدّ، أتممت ${count} من ${target}`}
         >
           <span aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: `${fillPercent(count, target)}%`, background: "rgba(255,255,255,0.22)", transition: "width .3s", pointerEvents: "none" }} />

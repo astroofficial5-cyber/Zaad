@@ -7,5 +7,5 @@ const src = readFileSync(new URL("../components/AzkarTab.tsx", import.meta.url),
 test("زر بدون عدد: لا يحمل عبارة تمت القراءة وبنفس تنسيق زر العدّ", () => {
   assert.ok(!src.includes("تمت القراءة"));
   assert.ok(src.includes("اضغط للعدّ"));
-  assert.ok(src.includes("minHeight: 64, fontSize: \"1.25rem\""));
+  assert.ok(src.includes("minHeight: 64,") && src.includes("fontSize: \"1.25rem\""));
 });
