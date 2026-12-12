@@ -79,3 +79,10 @@ test("مفيش خيار نغمة: الفاضي أو غير المعروف بير
   assert.ok(read("lib/adhan.js").includes('playAdhanSound(builtinId("egypt"))'));
   assert.ok(read("android/app/src/main/java/com/zaad/app/AdhanService.kt").includes('store.builtinFile("egypt")'));
 });
+
+test("مجلد _next بيدخل الـ APK: القاعدة الافتراضية بتاعت المجلدات اللي بتبدأ بـ _ اتشالت، وCI بيتأكد", () => {
+  const gradle = read("android/app/build.gradle.kts");
+  assert.ok(gradle.includes("ignoreAssetsPattern"));
+  assert.ok(!gradle.includes("<dir>_*"));
+  assert.ok(read(".github/workflows/android.yml").includes("assets/web/_next/static"));
+});

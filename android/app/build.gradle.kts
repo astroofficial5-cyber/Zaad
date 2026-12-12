@@ -19,6 +19,12 @@ android {
         versionName = System.getenv("ZAAD_VERSION_NAME") ?: "1.0"
     }
 
+    // الإعداد الافتراضي لـ aapt بيتجاهل أي مجلد بيبدأ بـ "_" جوه assets، وده كان بيشيل _next (الـ CSS والـ JS).
+    // هنا نفس القائمة الافتراضية من غير القاعدة بتاعت المجلدات اللي بتبدأ بـ "_".
+    androidResources {
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }
+
     signingConfigs {
         create("release") {
             if (releaseKeystore != null) {

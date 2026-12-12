@@ -69,6 +69,13 @@ jobs:
           ZAAD_VERSION_NAME: "1.0.${{ github.run_number }}"
         run: gradle -p android :app:assembleRelease --no-daemon
 
+      - name: Check the website is inside the APK
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          for f in assets/web/index.html assets/web/_next/static; do
+            unzip -l "$APK" | grep -q "$f" || { echo "::error::$f is missing from the APK"; exit 1; }
+          done
+
       - name: Publish as the latest release
         env:
           GH_TOKEN: ${{ github.token }}
