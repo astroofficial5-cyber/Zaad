@@ -4,10 +4,13 @@ import android.content.Context
 import androidx.work.Worker
 import androidx.work.WorkerParameters
 
-// كل أسبوع بيبعت تنبيه فيه رابط آخر نسخة من التطبيق
+// كل أسبوع بيفحص آخر نسخة منشورة، وبيبعت تنبيه بالرابط بس لو فيه نسخة أحدث من المثبتة
 class UpdateWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
     override fun doWork(): Result {
-        Notifications.showUpdate(applicationContext)
+        val info = UpdateChecker.check(applicationContext, force = true)
+        if (info.optBoolean("hasUpdate", false)) {
+            Notifications.showUpdate(applicationContext, info.optString("latestTag", ""))
+        }
         return Result.success()
     }
 }

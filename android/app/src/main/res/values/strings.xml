@@ -8,6 +8,17 @@
     <string name="stop_adhan">إيقاف الأذان</string>
     <string name="update_title">نسخة جديدة من زاد</string>
     <string name="update_text">اضغط عشان تنزّل أحدث نسخة</string>
-    <!-- رابط ثابت لآخر نسخة منشورة (CI بينشر كل نسخة كـ release جديدة) -->
+    <string name="update_text_version">نسخة %1$s متاحة للتنزيل</string>
+    <string name="battery_title">تشغيل الأذان في وقته</string>
+    <string name="battery_text">عشان الأذان يشتغل والتطبيق مقفول، لازم تسمح لزاد يشتغل في الخلفية من غير ما النظام يوقفه.</string>
+    <string name="battery_allow">اسمح</string>
+    <string name="battery_later">بعدين</string>
+    <!-- رابط ثابت لآخر نسخة منشورة (كل نسخة بتتنشر كـ release جديد، والقديم بيفضل موجود) -->
     <string name="update_url">https://github.com/astroofficial5-cyber/Zaad/releases/latest/download/zaad.apk</string>
+    <string name="renew_title">جدول الأذان قرب يخلص</string>
+    <string name="renew_text">افتح زاد مرة عشان يجدد مواقيت الأذان للأيام الجاية</string>
+    <string name="export_done">تم حفظ ملف الإعدادات</string>
+    <string name="export_failed">تعذّر حفظ الملف</string>
+    <string name="all_versions">كل النسخ</string>
+    <string name="releases_url">https://github.com/astroofficial5-cyber/Zaad/releases</string>
 </resources>

@@ -1,5 +1,8 @@
 name: Android APK
 
+# كل push على main بيطلع نسخة أبك جديدة كـ release لوحدها بتاج android-<رقم البناء>.
+# النسخ القديمة ما بتتمسحش ولا بتتكتب فوق بعض، وآخر نسخة بتفضل هي اللي على رابط releases/latest.
+
 on:
   workflow_dispatch:
   push:
@@ -8,13 +11,23 @@ on:
       - "android/**"
       - "app/**"
       - "components/**"
+      - "content/**"
       - "lib/**"
       - "public/**"
+      - "scripts/**"
       - "package.json"
+      - "package-lock.json"
+      - "next.config.mjs"
+      - "tsconfig.json"
       - ".github/workflows/android.yml"
 
 permissions:
   contents: write
+
+# build واحد في نفس الوقت، عشان ما يتعملش نسختين بنفس الرقم
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
 
 jobs:
   apk:
@@ -54,10 +67,10 @@ jobs:
           if [ -n "$KS_B64" ]; then
             echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/zaad.jks"
             echo "ZAAD_KEYSTORE_PATH=$RUNNER_TEMP/zaad.jks" >> "$GITHUB_ENV"
-            echo "SIGNING=release key" >> "$GITHUB_ENV"
+            echo "SIGNING=مفتاح الإصدار" >> "$GITHUB_ENV"
           else
             echo "::warning::No signing secrets found. Building with a temporary key; a new build cannot update an older install. See android/README.md."
-            echo "SIGNING=temporary key (uninstall the old app before installing a new build)" >> "$GITHUB_ENV"
+            echo "SIGNING=مفتاح مؤقت (لازم تحذف التطبيق القديم قبل التثبيت)" >> "$GITHUB_ENV"
           fi
 
       - name: Build the release APK
@@ -72,15 +85,26 @@ jobs:
       - name: Check the website is inside the APK
         run: |
           APK=android/app/build/outputs/apk/release/app-release.apk
-          for f in assets/web/index.html assets/web/_next/static; do
+          test -f "$APK" || { echo "::error::the APK was not built"; exit 1; }
+          for f in assets/web/index.html assets/web/_next/static assets/web/audio/adhan/adhan-masri.mp3; do
             unzip -l "$APK" | grep -q "$f" || { echo "::error::$f is missing from the APK"; exit 1; }
           done
 
-      - name: Publish as the latest release
+      - name: Publish as a new release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: android-${{ github.run_number }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk zaad.apk
-          gh release create "android-${{ github.run_number }}" zaad.apk \
-            --title "زاد ${{ github.run_number }}" \
-            --notes "نسخة أندرويد تلقائية من main. التوقيع: $SIGNING"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG already exists; keeping it untouched"
+          else
+            gh release create "$TAG" zaad.apk \
+              --title "زاد ${{ github.run_number }}" \
+              --notes "نسخة أندرويد تلقائية من main · ${{ github.sha }} · التوقيع: $SIGNING" \
+              --latest
+          fi
+          echo "### آخر نسخة" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/astroofficial5-cyber/Zaad/releases/latest/download/zaad.apk" >> "$GITHUB_STEP_SUMMARY"
+          echo "### كل النسخ" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/astroofficial5-cyber/Zaad/releases" >> "$GITHUB_STEP_SUMMARY"

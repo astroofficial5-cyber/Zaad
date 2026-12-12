@@ -86,3 +86,53 @@ test("مجلد _next بيدخل الـ APK: القاعدة الافتراضية 
   assert.ok(!gradle.includes("<dir>_*"));
   assert.ok(read(".github/workflows/android.yml").includes("assets/web/_next/static"));
 });
+
+test("إذن التنبيه الدقيق واستثناء البطارية موجودين، والجدولة بتقع على نافذة لو الإذن مرفوض", () => {
+  for (const perm of ["SCHEDULE_EXACT_ALARM", "USE_EXACT_ALARM", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", "WAKE_LOCK"]) {
+    assert.ok(manifest.includes(`android.permission.${perm}`), `missing ${perm}`);
+  }
+  const sched = read("android/app/src/main/java/com/zaad/app/AdhanScheduler.kt");
+  assert.ok(sched.includes("canScheduleExactAlarms()"));
+  assert.ok(sched.includes("catch (e: SecurityException)") && sched.includes("setWindow("));
+  assert.ok(sched.includes("fun canScheduleExact("));
+});
+
+test("الأذان بيتعاد جدولته بعد كل أذان وبعد الريستارت وتحديث التطبيق", () => {
+  const receiver = read("android/app/src/main/java/com/zaad/app/AdhanReceiver.kt");
+  assert.ok(receiver.includes("AdhanScheduler.restoreSaved(ctx)"));
+  const boot = read("android/app/src/main/java/com/zaad/app/BootReceiver.kt");
+  for (const action of ["ACTION_BOOT_COMPLETED", "ACTION_MY_PACKAGE_REPLACED", "ACTION_TIME_CHANGED", "ACTION_TIMEZONE_CHANGED"]) {
+    assert.ok(boot.includes(action), `boot misses ${action}`);
+  }
+  assert.ok(manifest.includes("android.intent.action.BOOT_COMPLETED"));
+  assert.ok(manifest.includes("android.intent.action.MY_PACKAGE_REPLACED"));
+});
+
+test("فحص التحديث: مقارنة النسخة بقائمة النسخ المنشورة، والجسر بيوصّل النتيجة للواجهة", () => {
+  const checker = read("android/app/src/main/java/com/zaad/app/UpdateChecker.kt");
+  assert.ok(checker.includes("api.github.com/repos/astroofficial5-cyber/Zaad/releases"));
+  assert.ok(checker.includes("tag.startsWith(\"android-\")"));
+  assert.ok(checker.includes("\"hasUpdate\""));
+  const bridge = read("android/app/src/main/java/com/zaad/app/AdhanBridge.kt");
+  for (const m of ["checkForUpdate", "openUrl", "exportSettings", "pickSettingsFile", "takeImportedSettings", "canUseExactAlarms", "isIgnoringBatteryOptimizations"]) {
+    assert.ok(bridge.includes(`fun ${m}(`), `bridge misses ${m}`);
+    assert.ok(nativeJs.includes(m), `web misses ${m}`);
+  }
+});
+
+test("كل نسخة release لوحدها: مفيش حذف ولا استبدال، والرابط الثابت بيشاور على الأحدث", () => {
+  const wf = read(".github/workflows/android.yml");
+  assert.ok(wf.includes("gh release create"));
+  assert.ok(wf.includes("--latest"));
+  assert.ok(!wf.includes("release delete"));
+  assert.ok(!wf.includes("--clobber"));
+  assert.ok(wf.includes("gh release view"));
+  assert.ok(read("android/app/src/main/res/values/strings.xml").includes("releases/latest/download/zaad.apk"));
+});
+
+test("الواجهة بتعرض قائمة النسخ القديمة وتصدير واستيراد الإعدادات", () => {
+  const settings = read("components/SettingsTab.tsx");
+  assert.ok(settings.includes("nativeUpdateInfo") && settings.includes("nativeOpenUrl"));
+  assert.ok(settings.includes("exportSettings") && settings.includes("importSettings"));
+  assert.ok(read("lib/nativeBridge.js").includes("settings-file-chosen"));
+});

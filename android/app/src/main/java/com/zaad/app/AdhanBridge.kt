@@ -5,6 +5,7 @@ import org.json.JSONObject
 
 // الأسماء دي لازم تطابق lib/nativeBridge.js (اختبارها في tests/androidApp.test.mjs).
 // JavascriptInterface بيتنادى من خيط خلفي، فأي عمل على الواجهة بيتحول للخيط الرئيسي جوه MainActivity.
+// النداءات اللي بتحتاج نت (checkForUpdate) بتشتغل على نفس الخيط الخلفي، مش على خيط الواجهة.
 class AdhanBridge(private val activity: MainActivity, private val store: AdhanStore) {
 
     @JavascriptInterface
@@ -16,9 +17,17 @@ class AdhanBridge(private val activity: MainActivity, private val store: AdhanSt
     @JavascriptInterface
     fun pickAdhanFile() = activity.openPicker()
 
-    // setAlarmClock مش محتاج صلاحية الـ exact alarm، فالجدولة دايماً متاحة
     @JavascriptInterface
-    fun canUseExactAlarms(): Boolean = true
+    fun canUseExactAlarms(): Boolean = AdhanScheduler.canScheduleExact(activity)
+
+    @JavascriptInterface
+    fun requestExactAlarmPermission() = activity.openExactAlarmSettings()
+
+    @JavascriptInterface
+    fun isIgnoringBatteryOptimizations(): Boolean = activity.isIgnoringBatteryOptimizations()
+
+    @JavascriptInterface
+    fun requestIgnoreBatteryOptimizations() = activity.requestIgnoreBatteryOptimizations()
 
     @JavascriptInterface
     fun requestNotificationPermission() = activity.requestNotifications()
@@ -32,4 +41,21 @@ class AdhanBridge(private val activity: MainActivity, private val store: AdhanSt
 
     @JavascriptInterface
     fun cancelAdhan() = AdhanScheduler.cancel(activity)
+
+    // معلومات النسخة المثبتة + آخر نسخة منشورة + كل النسخ القديمة
+    @JavascriptInterface
+    fun checkForUpdate(force: Boolean): String = UpdateChecker.check(activity, force).toString()
+
+    @JavascriptInterface
+    fun openUrl(url: String) = activity.openExternal(url)
+
+    // نسخة احتياطية من الإعدادات: تصدير لملف يختاره المستخدم، واستيراد ملف كان صدّره قبل كده
+    @JavascriptInterface
+    fun exportSettings(json: String) = activity.exportSettings(json)
+
+    @JavascriptInterface
+    fun pickSettingsFile() = activity.pickSettingsFile()
+
+    @JavascriptInterface
+    fun takeImportedSettings(): String = activity.takeImportedSettings()
 }

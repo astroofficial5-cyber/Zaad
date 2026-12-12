@@ -16,9 +16,19 @@ class AdhanReceiver : BroadcastReceiver() {
             val svc = Intent(ctx, AdhanService::class.java)
                 .putExtra(AdhanScheduler.EXTRA_LABEL, label)
                 .putExtra(AdhanScheduler.EXTRA_MUEZZIN, muezzin)
-            ContextCompat.startForegroundService(ctx, svc)
+            try {
+                ContextCompat.startForegroundService(ctx, svc)
+            } catch (e: Exception) {
+                // النظام رفض تشغيل الخدمة (نادر مع إنذار الساعة): تنبيه بدل الصوت
+                Notifications.showPrayer(ctx, label)
+            }
         } else {
             Notifications.showPrayer(ctx, label)
         }
+
+        // بعد كل أذان بنعيد جدولة اللي جاي، فالجدول بيتجدد حتى لو التطبيق ما اتفتحش تاني
+        val left = AdhanScheduler.restoreSaved(ctx)
+        // الجدول بيغطي أسبوعين. لو قرب يخلص، بنطلب من المستخدم يفتح التطبيق عشان يتجدد
+        if (left in 1..6) Notifications.showRenewSchedule(ctx)
     }
 }
