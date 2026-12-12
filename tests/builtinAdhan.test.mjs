@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { BUILTIN_ADHANS, builtinId, isBuiltinId, findBuiltin, builtinSrc } from "../lib/builtinAdhan.js";
 
 test("القائمة فيها المؤذنين الأربعة بالملفات المطلوبة", () => {
-  assert.deepEqual(BUILTIN_ADHANS.map((a) => a.file), ["makkah.mp3", "madinah.mp3", "egypt.mp3", "takbir.mp3"]);
+  assert.deepEqual(BUILTIN_ADHANS.map((a) => a.file), ["makkah.mp3", "madinah.mp3", "adhan-masri.mp3", "takbir.mp3"]);
 });
 
 test("المعرّف بيبدأ بـ builtin: ومفيش تصادم مع الملفات المحلية", () => {
@@ -15,7 +15,7 @@ test("المعرّف بيبدأ بـ builtin: ومفيش تصادم مع الم�
 });
 
 test("البحث عن مؤذن بمعرّفه", () => {
-  assert.equal(findBuiltin("builtin:egypt").file, "egypt.mp3");
+  assert.equal(findBuiltin("builtin:egypt").file, "adhan-masri.mp3");
   assert.equal(findBuiltin("builtin:unknown"), null);
   assert.equal(findBuiltin(null), null);
 });
