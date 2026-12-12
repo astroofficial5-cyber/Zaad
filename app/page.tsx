@@ -7,6 +7,7 @@ import QuranTextTab from "../components/QuranTextTab";
 import QiblaTab from "../components/QiblaTab";
 import SettingsTab from "../components/SettingsTab";
 import { loadSettings, saveSettings, loadPlace, DEFAULT_SETTINGS } from "../lib/settings.js";
+import { applyFirstRun } from "../lib/firstRun.js";
 import { TAB_KEY, isValidTab, scrollKey, parseScroll } from "../lib/uiState.js";
 
 const TABS = [
@@ -173,7 +174,10 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    setSettings(loadSettings());
+    const loaded = loadSettings();
+    const initial = applyFirstRun(loaded);
+    if (initial !== loaded) saveSettings(initial);
+    setSettings(initial);
     setPlace(loadPlace());
     setReady(true);
     if ("serviceWorker" in navigator) {
