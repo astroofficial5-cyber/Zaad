@@ -12,7 +12,7 @@ import android.os.Looper
 import androidx.core.app.ServiceCompat
 import java.io.File
 
-// بيشغل ملف الأذان كاملاً بصوت المنبه (USAGE_ALARM)، وبيوقف بعد انتهائه أو بعد 5 دقايق كحد أقصى.
+// بيشغل ملف الأذان كاملاً بصوت الوسائط (USAGE_MEDIA)، وبيوقف بعد انتهائه أو بعد 5 دقايق كحد أقصى.
 class AdhanService : Service() {
     private var player: MediaPlayer? = null
     private val handler = Handler(Looper.getMainLooper())
@@ -52,7 +52,8 @@ class AdhanService : Service() {
             val mp = MediaPlayer()
             mp.setAudioAttributes(
                 AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ALARM)
+                    // صوت الوسائط مش صوت المنبه: الأذان بيطلع بصوته الطبيعي وبمستوى الميديا
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                     .build()
             )
