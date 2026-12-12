@@ -3,3 +3,10 @@ node_modules/
 out/
 *.log
 .DS_Store
+
+# غلاف أندرويد: الناتج والملفات المولّدة
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/web/
+android/local.properties

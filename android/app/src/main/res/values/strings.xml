@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">زاد</string>
+    <string name="ch_prayer">مواقيت الصلاة</string>
+    <string name="ch_adhan">تشغيل الأذان</string>
+    <string name="ch_update">تحديثات زاد</string>
+    <string name="prayer_now">حان وقت الصلاة</string>
+    <string name="stop_adhan">إيقاف الأذان</string>
+    <string name="update_title">نسخة جديدة من زاد</string>
+    <string name="update_text">اضغط عشان تنزّل أحدث نسخة</string>
+    <!-- رابط ثابت لآخر نسخة منشورة (CI بينشر كل نسخة كـ release جديدة) -->
+    <string name="update_url">https://github.com/astroofficial5-cyber/Zaad/releases/latest/download/zaad.apk</string>
+</resources>
