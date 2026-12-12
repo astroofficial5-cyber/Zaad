@@ -58,3 +58,18 @@ test("الـ workflow بيبني الموقع، وبيحطه في الغلاف،
 test("رابط التحديث الأسبوعي هو رابط آخر نسخة من الـ release", () => {
   assert.ok(read("android/app/src/main/res/values/strings.xml").includes("releases/latest/download/zaad.apk"));
 });
+
+test("شاشة الأذان الكاملة: موجودة في المانيفست، وفوق شاشة القفل، والإشعار بيفتحها", () => {
+  assert.ok(existsSync(new URL("../android/app/src/main/java/com/zaad/app/AdhanScreenActivity.kt", import.meta.url)));
+  assert.ok(manifest.includes(".AdhanScreenActivity"));
+  assert.ok(manifest.includes("android.permission.USE_FULL_SCREEN_INTENT"));
+  const screen = read("android/app/src/main/java/com/zaad/app/AdhanScreenActivity.kt");
+  assert.ok(screen.includes("FLAG_SHOW_WHEN_LOCKED") && screen.includes("FLAG_TURN_SCREEN_ON"));
+  assert.ok(read("android/app/src/main/java/com/zaad/app/Notifications.kt").includes("setFullScreenIntent(screen, true)"));
+});
+
+test("الجدولة بتغطي 14 يوم (70 تنبيه) على الجانبين", () => {
+  assert.ok(read("android/app/src/main/java/com/zaad/app/AdhanScheduler.kt").includes("const val MAX = 70"));
+  assert.ok(nativeJs.includes("slice(0, 70)"));
+  assert.ok(read("components/PrayerTab.tsx").includes("length: 14"));
+});

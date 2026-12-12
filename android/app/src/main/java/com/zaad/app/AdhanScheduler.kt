@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 // بيجدول أوقات الصلاة في AlarmManager.setAlarmClock: الإنذار بيشتغل حتى والتطبيق مقفول، والـ Doze مش بيأجله.
 object AdhanScheduler {
-    const val MAX = 10
+    const val MAX = 70
     const val EXTRA_KEY = "key"
     const val EXTRA_LABEL = "label"
     const val EXTRA_MUEZZIN = "muezzinId"

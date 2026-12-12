@@ -61,12 +61,21 @@ object Notifications {
             Intent(ctx, AdhanService::class.java).setAction(AdhanService.ACTION_STOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
+        // شاشة الأذان الكاملة: بتظهر فوق شاشة القفل
+        val screen = PendingIntent.getActivity(
+            ctx, 3,
+            Intent(ctx, AdhanScreenActivity::class.java)
+                .putExtra(AdhanScheduler.EXTRA_LABEL, label)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
         return NotificationCompat.Builder(ctx, CH_ADHAN)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(label)
             .setContentText(ctx.getString(R.string.prayer_now))
             .setOngoing(true)
             .setContentIntent(openApp(ctx))
+            .setFullScreenIntent(screen, true)
             .addAction(0, ctx.getString(R.string.stop_adhan), stop)
             .build()
     }

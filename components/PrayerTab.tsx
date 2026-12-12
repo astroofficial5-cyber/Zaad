@@ -230,11 +230,9 @@ export default function PrayerTab({
       return;
     }
     if (!tz || !settings.notifications) return;
+    // في الأندرويد الجدولة بتتعمل في الـ effect اللي تحت (14 يوم)
+    if (isNative()) return;
     const list = buildPlaceSchedule({ tz, days, nowMs: Date.now(), limit: 10 });
-    if (isNative()) {
-      nativeScheduleItems({ items: list, playAudio: settings.playAdhan && !isSilentChoice(settings.muezzinId), muezzinId: settings.muezzinId });
-      return;
-    }
     return scheduleAdhanAt(list, (key: string) =>
       notifyPrayer({
         key,
@@ -244,6 +242,33 @@ export default function PrayerTab({
       })
     );
   }, [tz, days, settings.notifications, settings.playAdhan, settings.muezzinId]);
+
+  // الأندرويد: بنجدول 14 يوم قدام في AlarmManager، عشان الأذان يفضل يشتغل من غير ما التطبيق يتفتح
+  useEffect(() => {
+    if (!isNative() || !settings.notifications || !tz || !place) return;
+    let cancelled = false;
+    const base = civilIn(tz, Date.now());
+    const civilDays = Array.from({ length: 14 }, (_, i) => addDaysCivil(base, i));
+    fetchPrayerWeek({ place, method: settings.method, school: settings.school, days: civilDays })
+      .then((results: any[]) => {
+        if (cancelled) return;
+        const list14 = results.map((r) =>
+          r instanceof Error || !r || !r.timings ? {} : { civil: r.civil, minutes: applyOffsets(r.timings, settings.offsets) }
+        );
+        const items = buildPlaceSchedule({ tz, days: list14, nowMs: Date.now(), limit: 70 });
+        nativeScheduleItems({
+          items,
+          playAudio: settings.playAdhan && !isSilentChoice(settings.muezzinId),
+          muezzinId: settings.muezzinId,
+        });
+      })
+      .catch(() => {
+        /* مفيش شبكة ومفيش كاش: الجدول القديم فاضل زي ما هو */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [tz, place, settings.method, settings.school, settings.offsets, settings.notifications, settings.playAdhan, settings.muezzinId]);
 
   // العرض: الصلوات الباقية لليوم والغد، بعد العشاء بيظهر فجر الغد تلقائياً
   const upcoming = useMemo(
