@@ -25,11 +25,11 @@ test("مفيش مؤذن صامت في القائمة الحالية", () => {
   assert.equal(isSilentChoice("local-file-id"), false);
 });
 
-test("الأذان المصري هو الافتراضي، واختيار نغمة التنبيه لسه بيتحفظ", () => {
+test("الأذان المصري هو الافتراضي، وأي قيمة فاضية بترجع له", () => {
   assert.equal(DEFAULT_SETTINGS.muezzinId, builtinId("egypt"));
   assert.equal(sanitizeSettings({}).muezzinId, "builtin:egypt");
   assert.equal(sanitizeSettings(null).muezzinId, "builtin:egypt");
-  assert.equal(sanitizeSettings({ muezzinId: null }).muezzinId, null);
+  assert.equal(sanitizeSettings({ muezzinId: null }).muezzinId, "builtin:egypt");
   assert.equal(sanitizeSettings({ muezzinId: "builtin:makkah" }).muezzinId, "builtin:makkah");
 });
 

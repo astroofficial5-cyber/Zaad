@@ -42,7 +42,7 @@ class AdhanService : Service() {
             muezzin == null -> null
             muezzin.startsWith("builtin:") -> store.builtinFile(muezzin.removePrefix("builtin:"))
             else -> store.localFile(muezzin)
-        } ?: store.builtinFile("takbir")
+        } ?: store.builtinFile("egypt") ?: store.builtinFile("takbir")
 
         if (file == null) {
             stopSelf()

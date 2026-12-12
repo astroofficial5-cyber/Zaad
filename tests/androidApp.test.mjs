@@ -73,3 +73,9 @@ test("الجدولة بتغطي 14 يوم (70 تنبيه) على الجانبي�
   assert.ok(nativeJs.includes("slice(0, 70)"));
   assert.ok(read("components/PrayerTab.tsx").includes("length: 14"));
 });
+
+test("مفيش خيار نغمة: الفاضي أو غير المعروف بيرجع للأذان المصري على الويب والأندرويد", () => {
+  assert.ok(!read("components/MuezzinPanel.tsx").includes("نغمة تنبيه بسيطة"));
+  assert.ok(read("lib/adhan.js").includes('playAdhanSound(builtinId("egypt"))'));
+  assert.ok(read("android/app/src/main/java/com/zaad/app/AdhanService.kt").includes('store.builtinFile("egypt")'));
+});

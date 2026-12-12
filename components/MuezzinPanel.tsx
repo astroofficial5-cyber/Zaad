@@ -128,7 +128,7 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
     }
     if (native) nativeDeleteFile(id);
     else await removeMuezzin(id);
-    if (muezzinId === id) onSelect(null);
+    if (muezzinId === id) onSelect(builtinId("egypt"));
     setPreviewErr(null);
     await refresh();
   }
@@ -142,7 +142,7 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
 
       {selectedMissing && (
         <p className="warn">
-          الصوت المختار غير موجود على جهازك الآن، وسيُستخدم نغمة التنبيه لحد ما تختار صوت تاني.
+          الصوت المختار غير موجود على جهازك الآن، وسيُستخدم الأذان المصري لحد ما تختار صوت تاني.
         </p>
       )}
 
@@ -171,11 +171,6 @@ export default function MuezzinPanel({ muezzinId, onSelect }: Props) {
           </div>
         );
       })}
-
-      <label className="row" style={{ marginTop: 6 }}>
-        <span>نغمة تنبيه بسيطة (بدون أذان)</span>
-        <input type="radio" name="muezzin" checked={muezzinId === null} onChange={() => onSelect(null)} />
-      </label>
 
       <details style={{ marginTop: 14 }}>
         <summary>خيارات إضافية: ملف صوت من جهازك</summary>

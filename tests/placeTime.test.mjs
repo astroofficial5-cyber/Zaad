@@ -119,7 +119,7 @@ test("sanitizeSettings بيصلّح القيم الغلط بدون ما يكسر
   assert.equal(s.offsets.Asr, -4);
   assert.equal(s.theme, "auto");
   assert.equal(s.notifications, false);
-  assert.equal(s.muezzinId, null);
+  assert.equal(s.muezzinId, DEFAULT_SETTINGS.muezzinId);
   assert.deepEqual(sanitizeSettings(null), DEFAULT_SETTINGS);
 });
 
