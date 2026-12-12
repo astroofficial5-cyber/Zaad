@@ -47,19 +47,21 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - name: Decode the signing key
+      - name: Prepare the signing key
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$KS_B64" ]; then
-            echo "Missing secret ANDROID_KEYSTORE_BASE64. See android/README.md."
-            exit 1
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/zaad.jks"
+            echo "ZAAD_KEYSTORE_PATH=$RUNNER_TEMP/zaad.jks" >> "$GITHUB_ENV"
+            echo "SIGNING=release key" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing secrets found. Building with a temporary key; a new build cannot update an older install. See android/README.md."
+            echo "SIGNING=temporary key (uninstall the old app before installing a new build)" >> "$GITHUB_ENV"
           fi
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/zaad.jks"
 
-      - name: Build the signed release APK
+      - name: Build the release APK
         env:
-          ZAAD_KEYSTORE_PATH: ${{ runner.temp }}/zaad.jks
           ZAAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ZAAD_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ZAAD_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -74,4 +76,4 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk zaad.apk
           gh release create "android-${{ github.run_number }}" zaad.apk \
             --title "زاد ${{ github.run_number }}" \
-            --notes "نسخة أندرويد تلقائية من main"
+            --notes "نسخة أندرويد تلقائية من main. التوقيع: $SIGNING"
