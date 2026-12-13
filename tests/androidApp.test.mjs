@@ -136,3 +136,9 @@ test("الواجهة بتعرض قائمة النسخ القديمة وتصدي�
   assert.ok(settings.includes("exportSettings") && settings.includes("importSettings"));
   assert.ok(read("lib/nativeBridge.js").includes("settings-file-chosen"));
 });
+
+test("الإشعار اللي بيشغّل الأذان: الضغط عليه أو مسحه بيوقف الصوت", () => {
+  const n = read("android/app/src/main/java/com/zaad/app/Notifications.kt");
+  assert.ok(n.includes(".setContentIntent(stop)") && n.includes(".setDeleteIntent(stop)"));
+  assert.ok(n.includes(".setOngoing(false)"));
+});

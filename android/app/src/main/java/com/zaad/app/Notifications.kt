@@ -73,8 +73,11 @@ object Notifications {
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(label)
             .setContentText(ctx.getString(R.string.prayer_now))
-            .setOngoing(true)
-            .setContentIntent(openApp(ctx))
+            // الإشعار بيتقفل لوحده، والضغط عليه أو مسحه بيوقف الأذان
+            .setOngoing(false)
+            .setAutoCancel(true)
+            .setContentIntent(stop)
+            .setDeleteIntent(stop)
             .setFullScreenIntent(screen, true)
             .addAction(0, ctx.getString(R.string.stop_adhan), stop)
             .build()
