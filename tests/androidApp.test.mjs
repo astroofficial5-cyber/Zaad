@@ -142,3 +142,8 @@ test("الإشعار اللي بيشغّل الأذان: الضغط عليه أ�
   assert.ok(n.includes(".setContentIntent(stop)") && n.includes(".setDeleteIntent(stop)"));
   assert.ok(n.includes(".setOngoing(false)"));
 });
+
+test("الثيم بيتبع وضع الجهاز الليلي: نسخة ليلية من الـ theme", () => {
+  assert.ok(existsSync(new URL("../android/app/src/main/res/values-night/themes.xml", import.meta.url)));
+  assert.ok(read("android/app/src/main/res/values-night/themes.xml").includes('name="Theme.Zaad"'));
+});
