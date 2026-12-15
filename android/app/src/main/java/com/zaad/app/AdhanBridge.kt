@@ -42,6 +42,13 @@ class AdhanBridge(private val activity: MainActivity, private val store: AdhanSt
     @JavascriptInterface
     fun cancelAdhan() = AdhanScheduler.cancel(activity)
 
+    @JavascriptInterface
+    fun testAdhan(payload: String): String = try {
+        AdhanScheduler.scheduleTest(activity, JSONObject(payload)).toString()
+    } catch (e: Exception) {
+        "{\"ok\":false}"
+    }
+
     // معلومات النسخة المثبتة + آخر نسخة منشورة + كل النسخ القديمة
     @JavascriptInterface
     fun checkForUpdate(force: Boolean): String = UpdateChecker.check(activity, force).toString()

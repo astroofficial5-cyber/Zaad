@@ -60,6 +60,26 @@ object AdhanScheduler {
         return JSONObject().put("ok", true).put("count", count).put("exact", exact)
     }
 
+    private const val TEST_CODE = 100
+
+    // أذان تجريبي بعد delayMs، بكود منفصل عن الجدول الحقيقي
+    fun scheduleTest(ctx: Context, payload: JSONObject): JSONObject {
+        val muezzin = payload.optString("muezzinId", "").ifEmpty { null }
+        val delay = payload.optLong("delayMs", 60000L)
+        val intent = Intent(ctx, AdhanReceiver::class.java)
+            .putExtra(EXTRA_KEY, "test")
+            .putExtra(EXTRA_LABEL, ctx.getString(R.string.test_adhan_label))
+            .putExtra(EXTRA_MUEZZIN, muezzin)
+            .putExtra(EXTRA_PLAY, true)
+        val pi = PendingIntent.getBroadcast(
+            ctx, TEST_CODE, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val at = System.currentTimeMillis() + delay
+        am.setAlarmClock(AlarmManager.AlarmClockInfo(at, openAppIntent(ctx)), pi)
+        return JSONObject().put("ok", true).put("at", at)
+    }
+
     fun cancel(ctx: Context) {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         for (i in 0 until MAX) {

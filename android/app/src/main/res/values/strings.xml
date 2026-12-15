@@ -4,6 +4,7 @@
     <string name="ch_prayer">مواقيت الصلاة</string>
     <string name="ch_adhan">تشغيل الأذان</string>
     <string name="ch_update">تحديثات زاد</string>
+    <string name="test_adhan_label">تجربة الأذان</string>
     <string name="prayer_now">حان وقت الصلاة</string>
     <string name="stop_adhan">إيقاف الأذان</string>
     <string name="update_title">نسخة جديدة من زاد</string>

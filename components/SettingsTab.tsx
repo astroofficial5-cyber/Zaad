@@ -5,6 +5,7 @@ import { METHODS } from "../lib/prayerApi.js";
 import { PRAYER_KEYS, PRAYER_NAMES } from "../lib/time.js";
 import MuezzinPanel from "./MuezzinPanel";
 import { requestNotificationPermission } from "../lib/adhan.js";
+import { isNative, nativeTestAdhan } from "../lib/nativeBridge.js";
 import { DEFAULT_SETTINGS } from "../lib/settings.js";
 import {
   isNative,
@@ -26,6 +27,7 @@ type Props = { settings: any; onChange: (s: any) => void };
 
 export default function SettingsTab({ settings, onChange }: Props) {
   const [notifNote, setNotifNote] = useState("");
+  const [testMsg, setTestMsg] = useState<string | null>(null);
   const [native, setNative] = useState(false);
   const [exactOk, setExactOk] = useState(true);
   const [batteryOk, setBatteryOk] = useState(true);
@@ -181,6 +183,18 @@ export default function SettingsTab({ settings, onChange }: Props) {
       </div>
 
       <MuezzinPanel muezzinId={settings.muezzinId} onSelect={(id) => set({ muezzinId: id })} />
+      {isNative() && (
+        <button
+          className="ghost full"
+          onClick={() => {
+            const r = nativeTestAdhan({ muezzinId: settings.muezzinId });
+            setTestMsg(r && r.ok ? "هيتشغّل الأذان بعد دقيقة. اقفل الشاشة وانتظر." : "تعذر جدولة التجربة.");
+          }}
+        >
+          تجربة الأذان بعد دقيقة
+        </button>
+      )}
+      {testMsg && <p className="muted">{testMsg}</p>}
 
       {native && (
         <div className="card">

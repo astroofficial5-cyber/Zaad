@@ -142,3 +142,17 @@ test("الإشعار اللي بيشغّل الأذان: الضغط عليه أ�
   assert.ok(n.includes(".setContentIntent(stop)") && n.includes(".setDeleteIntent(stop)"));
   assert.ok(n.includes(".setOngoing(false)"));
 });
+
+test("الجدولة بتقرأ نتيجة الأسبوع بشكل {status,data} مش بشكل مسطح", () => {
+  const pt = read("components/PrayerTab.tsx");
+  assert.ok(pt.includes('r.status === "ok"') && pt.includes("r.data.timings"));
+  assert.ok(!pt.includes("r.timings"));
+});
+
+test("زرار تجربة الأذان: جسر منفصل عن الجدول، وأذان بكود طلب مختلف", () => {
+  assert.ok(read("lib/nativeBridge.js").includes("window.AndroidAdhan.testAdhan"));
+  assert.ok(bridge.includes("fun testAdhan("));
+  const sched = read("android/app/src/main/java/com/zaad/app/AdhanScheduler.kt");
+  assert.ok(sched.includes("TEST_CODE = 100"));
+  assert.ok(read("components/SettingsTab.tsx").includes("nativeTestAdhan"));
+});
