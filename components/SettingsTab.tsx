@@ -5,10 +5,10 @@ import { METHODS } from "../lib/prayerApi.js";
 import { PRAYER_KEYS, PRAYER_NAMES } from "../lib/time.js";
 import MuezzinPanel from "./MuezzinPanel";
 import { requestNotificationPermission } from "../lib/adhan.js";
-import { isNative, nativeTestAdhan } from "../lib/nativeBridge.js";
 import { DEFAULT_SETTINGS } from "../lib/settings.js";
 import {
   isNative,
+  nativeTestAdhan,
   nativeCanUseExact,
   nativeRequestNotifications,
   nativeRequestExactAlarm,
