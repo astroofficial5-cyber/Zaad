@@ -29,15 +29,15 @@ type Props = { settings: any; onChange: (s: any) => void };
 export default function SettingsTab({ settings, onChange }: Props) {
   const [notifNote, setNotifNote] = useState("");
   const [testMsg, setTestMsg] = useState<string | null>(null);
-  const [info, setInfo] = useState<{ count: number; nextAt?: number; nextLabel?: string; play?: boolean } | null>(null);
+  const [nativeSched, setNativeSched] = useState<{ count: number; nextAt?: number; nextLabel?: string; play?: boolean } | null>(null);
   useEffect(() => {
-    setInfo(nativeScheduleInfo());
+    setNativeSched(nativeScheduleInfo());
   }, []);
   const [native, setNative] = useState(false);
   const [exactOk, setExactOk] = useState(true);
   const [batteryOk, setBatteryOk] = useState(true);
   const [appVersion, setAppVersion] = useState("");
-  const [info, setInfo] = useState<any>(null);
+  const [schedInfo, setSchedInfo] = useState<any>(null);
   const [checking, setChecking] = useState(false);
   const [updateNote, setUpdateNote] = useState("");
   const [showVersions, setShowVersions] = useState(false);
@@ -200,13 +200,13 @@ export default function SettingsTab({ settings, onChange }: Props) {
         </button>
       )}
       {testMsg && <p className="muted">{testMsg}</p>}
-      {info && (
+      {nativeSched && (
         <p className="muted">
-          الأذانات المجدولة: {info.count}
-          {info.count > 0 && info.nextAt
-            ? ` — الجاية: ${info.nextLabel} ${new Date(info.nextAt).toLocaleString("ar-EG")}`
+          الأذانات المجدولة: {nativeSched.count}
+          {nativeSched.count > 0 && nativeSched.nextAt
+            ? ` — الجاية: ${nativeSched.nextLabel} ${new Date(nativeSched.nextAt).toLocaleString("ar-EG")}`
             : ""}
-          {info.count > 0 ? ` — الصوت: ${info.play ? "مفعّل" : "مقفول"}` : ""}
+          {nativeSched.count > 0 ? ` — الصوت: ${nativeSched.play ? "مفعّل" : "مقفول"}` : ""}
         </p>
       )}
 
