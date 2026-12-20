@@ -37,7 +37,7 @@ export default function SettingsTab({ settings, onChange }: Props) {
   const [exactOk, setExactOk] = useState(true);
   const [batteryOk, setBatteryOk] = useState(true);
   const [appVersion, setAppVersion] = useState("");
-  const [schedInfo, setSchedInfo] = useState<any>(null);
+  const [info, setInfo] = useState<any>(null);
   const [checking, setChecking] = useState(false);
   const [updateNote, setUpdateNote] = useState("");
   const [showVersions, setShowVersions] = useState(false);
