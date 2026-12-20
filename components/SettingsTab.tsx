@@ -9,6 +9,7 @@ import { DEFAULT_SETTINGS } from "../lib/settings.js";
 import {
   isNative,
   nativeTestAdhan,
+  nativeScheduleInfo,
   nativeCanUseExact,
   nativeRequestNotifications,
   nativeRequestExactAlarm,
@@ -28,6 +29,10 @@ type Props = { settings: any; onChange: (s: any) => void };
 export default function SettingsTab({ settings, onChange }: Props) {
   const [notifNote, setNotifNote] = useState("");
   const [testMsg, setTestMsg] = useState<string | null>(null);
+  const [info, setInfo] = useState<{ count: number; nextAt?: number; nextLabel?: string; play?: boolean } | null>(null);
+  useEffect(() => {
+    setInfo(nativeScheduleInfo());
+  }, []);
   const [native, setNative] = useState(false);
   const [exactOk, setExactOk] = useState(true);
   const [batteryOk, setBatteryOk] = useState(true);
@@ -195,6 +200,15 @@ export default function SettingsTab({ settings, onChange }: Props) {
         </button>
       )}
       {testMsg && <p className="muted">{testMsg}</p>}
+      {info && (
+        <p className="muted">
+          الأذانات المجدولة: {info.count}
+          {info.count > 0 && info.nextAt
+            ? ` — الجاية: ${info.nextLabel} ${new Date(info.nextAt).toLocaleString("ar-EG")}`
+            : ""}
+          {info.count > 0 ? ` — الصوت: ${info.play ? "مفعّل" : "مقفول"}` : ""}
+        </p>
+      )}
 
       {native && (
         <div className="card">

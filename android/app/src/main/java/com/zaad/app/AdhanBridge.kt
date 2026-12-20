@@ -42,6 +42,39 @@ class AdhanBridge(private val activity: MainActivity, private val store: AdhanSt
     @JavascriptInterface
     fun cancelAdhan() = AdhanScheduler.cancel(activity)
 
+    // تشخيص: كام أذان متسجل فعلاً، وأقرب واحد
+    @JavascriptInterface
+    fun scheduleInfo(): String {
+        val saved = store.loadSchedule() ?: return "{\"count\":0}"
+        return try {
+            val p = JSONObject(saved)
+            val items = p.optJSONArray("items") ?: return "{\"count\":0}"
+            val now = System.currentTimeMillis()
+            var count = 0
+            var nextAt = 0L
+            var nextLabel = ""
+            for (i in 0 until items.length()) {
+                val it = items.getJSONObject(i)
+                val at = it.getLong("at")
+                if (at <= now) continue
+                count++
+                if (nextAt == 0L || at < nextAt) {
+                    nextAt = at
+                    nextLabel = it.optString("label")
+                }
+            }
+            JSONObject()
+                .put("count", count)
+                .put("nextAt", nextAt)
+                .put("nextLabel", nextLabel)
+                .put("play", p.optBoolean("playAudio", false))
+                .put("muezzinId", p.optString("muezzinId", ""))
+                .toString()
+        } catch (e: Exception) {
+            "{\"count\":0}"
+        }
+    }
+
     @JavascriptInterface
     fun testAdhan(payload: String): String = try {
         AdhanScheduler.scheduleTest(activity, JSONObject(payload)).toString()

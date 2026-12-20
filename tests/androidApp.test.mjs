@@ -156,3 +156,9 @@ test("زرار تجربة الأذان: جسر منفصل عن الجدول، و
   assert.ok(sched.includes("TEST_CODE = 100"));
   assert.ok(read("components/SettingsTab.tsx").includes("nativeTestAdhan"));
 });
+
+test("تشخيص الجدولة: الموبايل بيرجع عدد الأذانات المسجلة، والإعدادات بتعرضه", () => {
+  assert.ok(bridge.includes("fun scheduleInfo("));
+  assert.ok(read("lib/nativeBridge.js").includes("window.AndroidAdhan.scheduleInfo()"));
+  assert.ok(read("components/SettingsTab.tsx").includes("nativeScheduleInfo"));
+});
